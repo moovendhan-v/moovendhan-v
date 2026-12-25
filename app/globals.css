@@ -276,12 +276,6 @@ p{color:#cfcdd2}
 
 .codeRain{position:fixed;left:0;top:0;z-index:-1;opacity:.2;pointer-events:none}
 
-/* Each home section fills the screen, so that it can lock under the header (components/smooth-scroll.tsx). */
-@media (min-width:851px) and (min-height:600px){
-  main>.section,#contact{min-height:calc(100svh - clamp(68px,5.25vw,86px))}
-  #contact{align-content:center}
-}
-
 /* Bottom-corner switch for smooth scrolling. Phones already scroll their own way. */
 .scrollToggle{position:fixed;right:14px;bottom:14px;z-index:8;display:none;align-items:center;gap:8px;padding:8px 13px;border:1px solid #ffffff26;border-radius:99px;background:#101012;color:#a9a7ae;font-size:12px}
 .scrollToggle i{width:7px;height:7px;border-radius:50%;background:#5a585f}
