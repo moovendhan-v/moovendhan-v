@@ -287,7 +287,3 @@ p{color:#cfcdd2}
 
 .particles{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
 .particles img{position:absolute;left:0;top:0;object-fit:contain;border-radius:22%;will-change:transform}
-.rain{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--accent);color:#141003;font-weight:650;font-size:14px;box-shadow:0 10px 30px #ffaa3840;transition:scale .2s var(--ease)}
-.rain:hover{color:#141003;scale:1.06}
-.rain:active{scale:.95}
-footer{padding-bottom:84px}

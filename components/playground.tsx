@@ -1,21 +1,18 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
-/** Icons that follow the cursor, and a button that rains the whole stack down the screen. */
+/** Icons that follow the cursor, and a small burst of them wherever you click. */
 export default function Playground({ icons }: { icons: string[] }) {
   const layer = useRef<HTMLDivElement>(null);
-  const rain = useRef<(count: number) => void>(() => {});
   const off = usePathname() === '/admin';
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const box = layer.current;
     if (off || !box || !icons.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setReady(true);
 
     let turn = Math.floor(Math.random() * icons.length);
     const drop = (size: number, frames: Keyframe[], options: KeyframeAnimationOptions) => {
@@ -29,23 +26,30 @@ export default function Playground({ icons }: { icons: string[] }) {
       img.animate(frames, { fill: 'both', ...options }).onfinish = () => img.remove();
     };
 
-    rain.current = (count) => {
-      for (let i = 0; i < count; i++) {
-        const size = between(28, 60);
-        const x = between(0, innerWidth - size);
-        const drift = between(-90, 90);
-        const spin = between(-260, 260);
+    // A burst from the point of the click: up and out, then falling a short way.
+    const burst = (e: MouseEvent) => {
+      // Keyboard "clicks" have no position, and typing areas are left alone.
+      if (!e.detail || (e.target as Element).closest('input, textarea, select')) return;
+      for (let i = 0; i < 12; i++) {
+        const size = between(18, 30);
+        const angle = (i / 12) * Math.PI * 2 + between(-0.25, 0.25);
+        const reach = between(45, 100);
+        const from = { x: e.clientX - size / 2, y: e.clientY - size / 2 };
+        const out = { x: from.x + Math.cos(angle) * reach, y: from.y + Math.sin(angle) * reach - 25 };
+        const spin = between(-140, 140);
         drop(
           size,
           [
-            { transform: `translate(${x}px,${-size * 2}px) rotate(0deg)`, opacity: 1 },
-            { opacity: 1, offset: 0.8 },
-            { transform: `translate(${x + drift}px,${innerHeight + size}px) rotate(${spin}deg)`, opacity: 0 },
+            { transform: `translate(${from.x}px,${from.y}px) scale(.2) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${out.x}px,${out.y}px) scale(1) rotate(${spin}deg)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(${out.x}px,${out.y + 55}px) scale(.7) rotate(${spin * 1.5}deg)`, opacity: 0 },
           ],
-          { duration: between(1700, 3200), delay: between(0, 900), easing: 'cubic-bezier(.35,.1,.7,1)' }
+          { duration: between(650, 950), easing: 'cubic-bezier(.2,.7,.4,1)' }
         );
       }
     };
+    // Capture, so a click that a component stops still bursts.
+    addEventListener('click', burst, true);
 
     // The trail: one icon for every stretch the mouse travels.
     let last = { x: 0, y: 0 };
@@ -68,31 +72,12 @@ export default function Playground({ icons }: { icons: string[] }) {
     };
     addEventListener('pointermove', move, { passive: true });
 
-    // A short welcome, once per visit.
-    let welcome: ReturnType<typeof setTimeout> | undefined;
-    if (!sessionStorage.getItem('welcomed')) {
-      welcome = setTimeout(() => {
-        sessionStorage.setItem('welcomed', '1');
-        rain.current(26);
-      }, 700);
-    }
-
     return () => {
       removeEventListener('pointermove', move);
-      clearTimeout(welcome);
+      removeEventListener('click', burst, true);
       box.replaceChildren();
-      setReady(false);
     };
   }, [icons, off]);
 
-  return (
-    <>
-      <div className="particles" ref={layer} aria-hidden />
-      {ready && (
-        <button type="button" className="rain" onClick={() => rain.current(70)}>
-          <span aria-hidden>✦</span> Rain my stack
-        </button>
-      )}
-    </>
-  );
+  return <div className="particles" ref={layer} aria-hidden />;
 }
