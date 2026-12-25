@@ -281,3 +281,9 @@ p{color:#cfcdd2}
   main>.section,#contact{min-height:calc(100svh - clamp(68px,5.25vw,86px))}
   #contact{align-content:center}
 }
+
+/* Bottom-corner switch for smooth scrolling. Phones already scroll their own way. */
+.scrollToggle{position:fixed;right:14px;bottom:14px;z-index:8;display:none;align-items:center;gap:8px;padding:8px 13px;border:1px solid #ffffff26;border-radius:99px;background:#101012;color:#a9a7ae;font-size:12px}
+.scrollToggle i{width:7px;height:7px;border-radius:50%;background:#5a585f}
+.scrollToggle[aria-pressed=true] i{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+@media(min-width:851px){.scrollToggle{display:inline-flex}footer{padding-bottom:60px}}

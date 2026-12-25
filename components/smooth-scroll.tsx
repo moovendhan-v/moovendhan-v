@@ -1,11 +1,15 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis, { type VirtualScrollData } from 'lenis';
 import 'lenis/dist/lenis.css';
 
 let lenis: Lenis | undefined;
+
+/** How far a swipe or wheel must travel before it moves to another section. */
+const THRESHOLD = 40;
+const SAVED = 'smooth-scroll';
 
 const ease = (t: number) => 1 - (1 - t) ** 3;
 const headerHeight = () => document.querySelector<HTMLElement>('.header')?.offsetHeight ?? 0;
@@ -30,6 +34,8 @@ function sectionLock() {
   let strength = 0;
   let lastAt = 0;
   let movedAt = 0;
+  // How far the current swipe has travelled towards the threshold.
+  let pulled = 0;
 
   return ({ deltaY, deltaX, event }: VirtualScrollData) => {
     if (event.type !== 'wheel' || !lenis) return true;
@@ -42,13 +48,14 @@ function sectionLock() {
     const dir = Math.sign(deltaY);
     const gap = now - lastAt;
     if (held) {
-      // A trackpad coasts after the fingers lift, always slowing down. Anything else is a new swipe:
-      // a pause, the other direction, or a push that speeds up again.
+      // Strict, so that a fast scroll never skips: nothing counts until the glide has finished, and
+      // then only a new swipe (after a pause, or speeding up again, since a coasting trackpad only
+      // slows down). Turning back is always allowed.
+      const since = now - movedAt;
       const fresh =
-        gap > 160 ||
         (dir !== held && size > 3) ||
-        (now - movedAt > 350 && size > strength * 1.5 + 8) ||
-        (now - movedAt > 900 && size >= strength && size >= 40);
+        (since > 900 && (gap > 160 || size > strength * 1.5 + 8)) ||
+        (since > 1500 && size >= strength && size >= 40);
       if (!fresh) {
         lastAt = now;
         strength = size;
@@ -56,7 +63,9 @@ function sectionLock() {
         return false;
       }
       held = 0;
+      pulled = 0;
     }
+    if (gap > 200 || Math.sign(pulled) !== dir) pulled = 0;
     lastAt = now;
     strength = size;
 
@@ -86,7 +95,13 @@ function sectionLock() {
       if (dir > 0) target = i + 1 < tops.length ? tops[i + 1] : bottom;
       else target = i > 0 ? end(i - 1) : 0;
       if (Math.abs(target - at) < 3) return true;
+      pulled += deltaY;
+      if (Math.abs(pulled) < THRESHOLD) {
+        event.preventDefault();
+        return false;
+      }
     }
+    pulled = 0;
     held = dir;
     movedAt = now;
     event.preventDefault();
@@ -95,17 +110,46 @@ function sectionLock() {
   };
 }
 
-/** Eases wheel and trackpad scrolling. Touch keeps the phone's own momentum; reduced motion turns it off. */
+/**
+ * Eases wheel and trackpad scrolling, with a switch that remembers the visitor's choice. Touch keeps
+ * the phone's own momentum; reduced motion turns it off.
+ */
 export default function SmoothScroll() {
   // The admin is a tool with its own scrolling lists, so it scrolls natively.
-  const off = usePathname() === '/admin';
+  const admin = usePathname() === '/admin';
+  // Unknown until the browser has been asked, so the switch never shows the wrong state.
+  const [on, setOn] = useState<boolean | null>(null);
+
   useEffect(() => {
-    if (off || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      setOn(localStorage.getItem(SAVED) !== 'off');
+    } catch {
+      setOn(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (admin || !on) return;
     lenis = new Lenis({ autoRaf: true, lerp: 0.085, virtualScroll: sectionLock() });
     return () => {
       lenis?.destroy();
       lenis = undefined;
     };
-  }, [off]);
-  return null;
+  }, [admin, on]);
+
+  if (admin || on === null) return null;
+  const toggle = () => {
+    setOn(!on);
+    try {
+      localStorage.setItem(SAVED, on ? 'off' : 'on');
+    } catch {
+      // Storage is blocked: the choice lasts until the page is closed.
+    }
+  };
+  return (
+    <button type="button" className="scrollToggle" aria-pressed={on} onClick={toggle}>
+      <i aria-hidden /> Smooth scroll {on ? 'on' : 'off'}
+    </button>
+  );
 }
