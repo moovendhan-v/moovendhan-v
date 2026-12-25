@@ -13,7 +13,7 @@ const localSecrets = existsSync(".dev.vars")
 
 export default defineConfig({
   worker: defineWorker({
-    name: "moovendhan-portfolio",
+    name: "moovendhan-v",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-25",
     // Needed for node:crypto (the admin session cookie) and process.env.
@@ -25,6 +25,8 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      // Public: it is part of the sign-in address. A variable set only in the dashboard is lost on deploy.
+      GITHUB_CLIENT_ID: bindings.text("Ov23lieGfCWdqvIYjQBK"),
       ...localSecrets,
     },
   }),

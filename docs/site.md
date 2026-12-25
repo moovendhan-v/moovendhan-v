@@ -16,7 +16,7 @@ npm test          # admin sign-in and save flow against a fake GitHub
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository** and pick this repository.
 
-- Project name: `moovendhan-portfolio` (matches `cloudflare.config.ts`)
+- Project name: `moovendhan-v` (matches `cloudflare.config.ts`)
 - Build command: leave empty
 - Deploy command: `npm run deploy` (builds, then deploys)
 - Production branch: `main`
@@ -27,8 +27,9 @@ Or deploy from your computer: `npx cf auth login`, then `npm run deploy`.
 
 1. Create an OAuth app at <https://github.com/settings/developers>. Set **Authorization callback URL** to
    `https://<your domain>/api/auth/callback`.
-2. In the Worker's **Settings → Variables and Secrets**, add `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and
-   `SESSION_SECRET` (32 or more random characters), each with the type **Secret**.
+2. Put the app's client ID in `cloudflare.config.ts` (`GITHUB_CLIENT_ID`). In the Worker's
+   **Settings → Variables and Secrets**, add `GITHUB_CLIENT_SECRET` and `SESSION_SECRET` (32 or more random
+   characters), each with the type **Secret**.
 3. Open `https://<your domain>/admin`.
 
 ## Blog and photos
