@@ -5,7 +5,10 @@ import { External, PageHeading } from '@/components/ui';
 import { content } from '@/lib/content';
 import { getArticles } from '@/lib/posts';
 
-export const metadata: Metadata = { title: 'Blog' };
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Articles on AWS, cloud security, backend development and developer tools.',
+};
 export const revalidate = 3600;
 
 export default async function Blog() {

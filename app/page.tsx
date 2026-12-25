@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <>
       <section className="hero band">
-        <img className="portrait" alt={profile.name} src={media(profile.photo)} fetchPriority="high" />
+        <img className="portrait" alt={profile.name} src={media(profile.photo)} width={1697} height={927} fetchPriority="high" />
         <div className="intro enter">
           <div className="location"><FiMapPin /> {profile.location}</div>
           <h1>{profile.name}<em>.</em></h1>

@@ -265,32 +265,32 @@
     "film": "/preview.mp4",
     "items": [
       {
-        "image": "/uploads/trek-ladder.webp",
+        "image": "/uploads/trek-ladder-web.webp",
         "title": "Hill trek",
         "alt": "Climbing down a steep ladder on a forested hill"
       },
       {
-        "image": "/uploads/silhouette-laptop.webp",
+        "image": "/uploads/silhouette-laptop-web.webp",
         "title": "Night build",
         "alt": "Silhouette with a laptop against a blue softbox"
       },
       {
-        "image": "/uploads/silhouette-profile.webp",
+        "image": "/uploads/silhouette-profile-web.webp",
         "title": "Look up",
         "alt": "Profile silhouette against a bright softbox"
       },
       {
-        "image": "/uploads/portrait-stripes.webp",
+        "image": "/uploads/portrait-stripes-web.webp",
         "title": "Low light",
         "alt": "Portrait in a striped T-shirt against a dark blue wall"
       },
       {
-        "image": "/uploads/selfie-mask.webp",
+        "image": "/uploads/selfie-mask-web.webp",
         "title": "Lockdown days",
         "alt": "Selfie with a face covering in front of a carved wooden door"
       },
       {
-        "image": "/uploads/selfie-shades.webp",
+        "image": "/uploads/selfie-shades-web.webp",
         "title": "Sunday shades",
         "alt": "Selfie in mirrored sunglasses"
       }

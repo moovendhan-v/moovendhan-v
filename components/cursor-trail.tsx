@@ -5,8 +5,8 @@ import { useEffect, useRef } from 'react';
 
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
-/** Icons that follow the cursor, and a small burst of them wherever you click. */
-export default function Playground({ icons }: { icons: string[] }) {
+/** Small technology icons that follow the mouse. */
+export default function CursorTrail({ icons }: { icons: string[] }) {
   const layer = useRef<HTMLDivElement>(null);
   const off = usePathname() === '/admin';
 
@@ -25,31 +25,6 @@ export default function Playground({ icons }: { icons: string[] }) {
       box.appendChild(img);
       img.animate(frames, { fill: 'both', ...options }).onfinish = () => img.remove();
     };
-
-    // A burst from the point of the click: up and out, then falling a short way.
-    const burst = (e: MouseEvent) => {
-      // Keyboard "clicks" have no position, and typing areas are left alone.
-      if (!e.detail || (e.target as Element).closest('input, textarea, select')) return;
-      for (let i = 0; i < 12; i++) {
-        const size = between(18, 30);
-        const angle = (i / 12) * Math.PI * 2 + between(-0.25, 0.25);
-        const reach = between(45, 100);
-        const from = { x: e.clientX - size / 2, y: e.clientY - size / 2 };
-        const out = { x: from.x + Math.cos(angle) * reach, y: from.y + Math.sin(angle) * reach - 25 };
-        const spin = between(-140, 140);
-        drop(
-          size,
-          [
-            { transform: `translate(${from.x}px,${from.y}px) scale(.2) rotate(0deg)`, opacity: 1 },
-            { transform: `translate(${out.x}px,${out.y}px) scale(1) rotate(${spin}deg)`, opacity: 1, offset: 0.55 },
-            { transform: `translate(${out.x}px,${out.y + 55}px) scale(.7) rotate(${spin * 1.5}deg)`, opacity: 0 },
-          ],
-          { duration: between(650, 950), easing: 'cubic-bezier(.2,.7,.4,1)' }
-        );
-      }
-    };
-    // Capture, so a click that a component stops still bursts.
-    addEventListener('click', burst, true);
 
     // The trail: one icon for every stretch the mouse travels.
     let last = { x: 0, y: 0 };
@@ -74,7 +49,6 @@ export default function Playground({ icons }: { icons: string[] }) {
 
     return () => {
       removeEventListener('pointermove', move);
-      removeEventListener('click', burst, true);
       box.replaceChildren();
     };
   }, [icons, off]);

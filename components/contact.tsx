@@ -5,13 +5,13 @@ import { External } from './ui';
 import { content } from '@/lib/content';
 import { media } from '@/lib/media';
 
-export default function Contact() {
+export default function Contact({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
   const { profile, socials } = content;
   return (
     <section className="band contact" id="contact">
       <div data-reveal>
         <div className="location"><FiMapPin />{profile.location}</div>
-        <h1>Get in touch<em>.</em></h1>
+        <Heading>Get in touch<em>.</em></Heading>
         <p>Have a project in mind or a question about my work?</p>
         <CopyEmail email={profile.email} />
         <div className="socialRow">

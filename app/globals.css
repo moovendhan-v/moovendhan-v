@@ -1,5 +1,5 @@
 @import '@fontsource-variable/inter';
-:root{color-scheme:dark;--paper:#060606;--glass:#151516ab;--white:#f7f7f8;--muted:#c2c1c4;--line:#484848;--accent:#ffaa38;--pad:clamp(22px,3.35vw,54px);--ease:cubic-bezier(.2,.72,.18,1);font:16px 'Inter Variable',Inter,Arial,sans-serif;background:var(--paper);color:var(--white);letter-spacing:-.02em}
+:root{color-scheme:dark;--paper:#060606;--glass:#141416f2;--white:#f7f7f8;--muted:#c2c1c4;--line:#484848;--accent:#ffaa38;--pad:clamp(22px,3.35vw,54px);--ease:cubic-bezier(.2,.72,.18,1);font:16px 'Inter Variable',Inter,Arial,sans-serif;background:var(--paper);color:var(--white);letter-spacing:-.02em}
 *{box-sizing:border-box}
 body{overflow-x:clip}
 h1,h2,h3,p{margin:0;text-wrap:pretty}
@@ -28,7 +28,7 @@ nav,footer div,.socialRow,.actions,.location,.filters{display:flex;align-items:c
 nav{position:relative;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:clamp(14px,1.15vw,18px)}
 nav a{min-height:38px;padding-inline:clamp(9px,1vw,16px);white-space:nowrap;position:relative}
 .current,[aria-current=page]{color:var(--accent)}
-.glass{background:var(--glass);border:1px solid #ffffff38;box-shadow:inset 0 1px #ffffff0e,0 9px 34px #0002;backdrop-filter:blur(22px) saturate(130%);border-radius:18px}
+.glass{background:var(--glass);border:1px solid #ffffff38;box-shadow:inset 0 1px #ffffff0e,0 9px 34px #0002;border-radius:18px}
 .hero{display:flex;align-items:center;min-height:min(31.6vw,506px);isolation:isolate;background:black}
 .portrait{position:absolute;right:0;bottom:0;width:64%;height:100%;z-index:-1;object-fit:contain;object-position:bottom right;animation:reveal .95s var(--ease)}
 .intro{padding-block:4.9vw;max-width:56%}
@@ -58,7 +58,7 @@ footer.band:before,footer.band:after{display:none}
 .photo span{display:flex;gap:12px;align-items:center;position:absolute;bottom:14px;left:14px;font-size:14px;padding:9px 13px;border-radius:10px}
 .photo span svg{font-size:13px}
 dialog{max-width:92vw;max-height:94svh;background:#0a0a0b;border-radius:20px;border:1px solid #fff3;padding:0}
-dialog::backdrop{background:#000b;backdrop-filter:blur(14px)}
+dialog::backdrop{background:#000b;}
 body:has(dialog[open]){overflow:hidden}
 .viewer{width:min(1120px,91vw);position:relative}
 .viewer img,.viewer video{height:auto;max-height:77svh;object-fit:contain}
@@ -83,7 +83,7 @@ body:has(dialog[open]){overflow:hidden}
 .videoInfo small{display:flex;align-items:center;gap:10px;font-size:17px}
 .videoInfo p{margin-bottom:1em}
 .contact{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:68svh;background:black;padding-block:56px}
-.contact h1{font-size:clamp(44px,5vw,82px)}
+.contact :is(h1,h2){font-size:clamp(44px,5vw,82px)}
 .contact p{max-width:32ch}
 .email{display:flex;gap:16px;align-items:center;margin:36px 0 48px;padding:6px 10px 6px 20px;width:fit-content;position:relative}
 .email a,.socialRow a{gap:.65em}
@@ -99,7 +99,7 @@ body:has(dialog[open]){overflow:hidden}
   .project:hover svg,.article:hover svg,.feature:hover svg{transform:translate(3px,-3px)}
   .filters button:hover{border-color:#ffb64b99}
 }
-@keyframes enter{from{opacity:0;transform:translateY(11px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes enter{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
 @keyframes reveal{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:0;transform:translateY(-6px)}}
 .enter{animation:enter .54s var(--ease) var(--delay,0ms) backwards}
@@ -139,7 +139,7 @@ body:has(dialog[open]){overflow:hidden}
   .photo span{bottom:8px;left:8px;font-size:12px;padding:6px 9px;gap:7px}
   .caption{padding:20px}.caption h3{font-size:23px}.caption p{font-size:16px}
   footer{flex-direction:column;align-items:start;gap:18px;font-size:14px}
-  footer div{gap:4.3vw}.pageTitle h1,.contact h1{font-size:10vw}
+  footer div{gap:4.3vw}.pageTitle h1,.contact :is(h1,h2){font-size:10vw}
   .article{gap:10px}.article img{aspect-ratio:1.15;width:23%}
   .filters{gap:6px}.filters button{font-size:14px;padding:9px 11px}
   .email{font-size:clamp(13px,3.75vw,17px);padding:4px 6px 4px 10px;gap:5px}
@@ -173,7 +173,7 @@ section[id]{scroll-margin-top:clamp(68px,5.25vw,86px)}
 .timeline dd{margin:0;color:#999;font-size:14px;white-space:nowrap}
 
 /* Sticky section bar */
-.header{position:sticky;top:0;z-index:7;background:#060606d9;backdrop-filter:blur(18px) saturate(140%)}
+.header{position:sticky;top:0;z-index:7}
 .logo{flex-shrink:0}
 .pill{position:absolute;left:0;top:50%;height:36px;margin-top:-18px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff2b;opacity:0;pointer-events:none;transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s}
 nav [aria-current]{color:var(--accent)}
@@ -184,7 +184,7 @@ nav [aria-current]{color:var(--accent)}
 /* Reveal on scroll (components/reveal.tsx) */
 [data-state=out]{opacity:0}
 [data-state=in]{animation:rise .8s var(--ease) var(--delay,0ms) backwards}
-@keyframes rise{from{opacity:0;translate:0 38px;scale:.975;filter:blur(6px)}}
+@keyframes rise{from{opacity:0;translate:0 38px;scale:.975}}
 
 /* Home sections */
 .headActions{display:flex;align-items:center;gap:22px}
@@ -205,7 +205,7 @@ nav [aria-current]{color:var(--accent)}
 .techTabs strong{display:block;font-size:clamp(16px,1.3vw,20px);font-weight:620}
 .techTabs span{display:block;color:#999;font-size:14px;line-height:1.45;margin-top:5px}
 .techTabs [aria-selected=true]{border-left-color:var(--accent);background:linear-gradient(90deg,#ffaa3819,transparent)}
-.techPanels ul{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 8px;min-height:340px;list-style:none;margin:0;padding:28px 18px;border:1px solid #ffffff17;border-radius:28px;background:#ffffff08;backdrop-filter:blur(6px);touch-action:pan-y}
+.techPanels ul{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 8px;min-height:340px;list-style:none;margin:0;padding:28px 18px;border:1px solid #ffffff17;border-radius:28px;background:#ffffff08;touch-action:pan-y}
 .techPanels ul[hidden]{display:none}
 @media(max-width:850px){
   .about{grid-template-columns:1fr;gap:24px}
@@ -224,7 +224,7 @@ nav [aria-current]{color:var(--accent)}
 @media(max-width:365px){.headActions .btn{padding:.6em .7em;font-size:12px}.sectionHead{flex-wrap:wrap}}
 
 /* Solid bar, so the page's guide lines do not show through it */
-.header{background:var(--paper);backdrop-filter:none}
+.header{background:var(--paper)}
 
 /* Videos play where they are */
 .videoCover{display:block;padding:0;border:0;background:#000}
@@ -263,17 +263,6 @@ p{color:#cfcdd2}
 @keyframes block{from{opacity:.15;translate:0 90px;scale:.955}}
 .headActions a{white-space:nowrap}
 @media(max-width:700px){.sectionHead{flex-wrap:wrap}.headActions .btn{font-size:12px;padding:.65em .8em}}
-
-/* The stack, drifting behind the page. Only transform changes, so scrolling stays smooth. */
-.floaters{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.floaters img{position:absolute;top:100%;width:var(--size);height:var(--size);object-fit:contain;border-radius:22%;opacity:.17;animation:float linear infinite}
-@keyframes float{
-  0%{transform:translate(0,0) rotate(0)}
-  50%{transform:translate(var(--sway),calc(-50vh - 50%)) rotate(var(--turn))}
-  100%{transform:translate(0,calc(-100vh - 100%)) rotate(0)}
-}
-@media(max-width:700px){.floaters img:nth-child(even){display:none}.floaters img{opacity:.13}}
-@media(prefers-reduced-motion:reduce){.floaters{display:none}}
 
 /* The dock: icons without boxes, which swell towards the cursor. */
 .techPanels li{position:relative;width:92px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px 0;font-size:13px;line-height:1.3;text-align:center;color:#a9a7ae;transition:transform .16s ease-out,color .2s;animation:pop .5s var(--ease) both;animation-delay:calc(var(--i) * 28ms)}
