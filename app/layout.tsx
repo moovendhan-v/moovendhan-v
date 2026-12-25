@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/header';
 import Analytics from '@/components/analytics';
 import Reveal from '@/components/reveal';
+import SmoothScroll from '@/components/smooth-scroll';
 import { content } from '@/lib/content';
 
 const { profile, socials } = content;
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </footer>
         </div>
+        <SmoothScroll />
         <Reveal />
         <Analytics />
       </body>

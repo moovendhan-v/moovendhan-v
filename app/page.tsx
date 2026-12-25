@@ -13,7 +13,7 @@ import { getArticles } from '@/lib/posts';
 export const revalidate = 3600;
 
 /** How much of each collection the home page shows before "Explore more". */
-const SHOWN = { videos: 2, photos: 6, posts: 3 };
+const SHOWN = { videos: 2, photos: 9, posts: 3 };
 
 export default async function Home() {
   const { profile, socials, projects, about, stack, videos, gallery } = content;
@@ -37,78 +37,90 @@ export default async function Home() {
       </section>
 
       <section className="band section" id="projects">
-        <div className="sectionHead" data-reveal>
-          <h2>Selected projects</h2>
-          <External href={socials.github}>GitHub <FiArrowUpRight /></External>
-        </div>
-        <div className="cards">
-          {projects.map((item, i) => (
-            <External key={item.href} href={item.href} className="project glass" data-reveal style={stagger(i)}>
-              <div className="cover"><img src={media(item.image)} alt="" loading="lazy" /></div>
-              <div className="caption">
-                <h3>{item.name} <FiArrowUpRight /></h3>
-                <p>{item.description}</p>
-              </div>
-            </External>
-          ))}
+        <div className="block">
+          <div className="sectionHead" data-reveal>
+            <h2>Selected projects</h2>
+            <External href={socials.github}>GitHub <FiArrowUpRight /></External>
+          </div>
+          <div className="cards">
+            {projects.map((item, i) => (
+              <External key={item.href} href={item.href} className="project glass" data-reveal style={stagger(i)}>
+                <div className="cover"><img src={media(item.image)} alt="" loading="lazy" /></div>
+                <div className="caption">
+                  <h3>{item.name} <FiArrowUpRight /></h3>
+                  <p>{item.description}</p>
+                </div>
+              </External>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="band section" id="about">
-        <div className="sectionHead" data-reveal><h2>Who I am</h2></div>
-        {about.image && (
-          <img
-            className="aboutBanner"
-            data-reveal
-            src={media(about.image)}
-            alt="AWS Cloud: developer, DevOps, security and system design. www.cybertechmind.com"
-            width={1584}
-            height={396}
-            loading="lazy"
-          />
-        )}
-        <div className="about">
-          <div data-reveal>{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-          <dl className="timeline glass" data-reveal style={stagger(2)}>
-            {about.timeline.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}<span>{item.detail}</span></dt>
-                <dd>{item.period}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="block">
+          <div className="sectionHead" data-reveal><h2>Who I am</h2></div>
+          {about.image && (
+            <img
+              className="aboutBanner"
+              data-reveal
+              src={media(about.image)}
+              alt="AWS Cloud: developer, DevOps, security and system design. www.cybertechmind.com"
+              width={1584}
+              height={396}
+              loading="lazy"
+            />
+          )}
+          <div className="about">
+            <div className="story" data-reveal>{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+            <dl className="timeline glass" data-reveal style={stagger(2)}>
+              {about.timeline.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}<span>{item.detail}</span></dt>
+                  <dd>{item.period}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
       <section className="band section" id="technologies">
-        <div className="sectionHead" data-reveal><h2>Technologies I master</h2></div>
-        <Tech groups={stack} />
+        <div className="block">
+          <div className="sectionHead" data-reveal><h2>Technologies I master</h2></div>
+          <Tech groups={stack} />
+        </div>
       </section>
 
       {videos.length > 0 && (
         <section className="band section" id="videos">
-          <div className="sectionHead" data-reveal>
-            <h2>Videos</h2>
-            {videos.length > SHOWN.videos ? (
-              <Link href="/youtube">Explore more <FiArrowUpRight /></Link>
-            ) : (
-              <External href={socials.youtube}>Visit channel <FiArrowUpRight /></External>
-            )}
+          <div className="block">
+            <div className="sectionHead" data-reveal>
+              <h2>Videos</h2>
+              {videos.length > SHOWN.videos ? (
+                <Link href="/youtube">Explore more <FiArrowUpRight /></Link>
+              ) : (
+                <External href={socials.youtube}>Visit channel <FiArrowUpRight /></External>
+              )}
+            </div>
+            {videos.length === 1 ? <FeaturedVideo video={videos[0]} /> : <VideoCards videos={videos.slice(0, SHOWN.videos)} />}
           </div>
-          {videos.length === 1 ? <FeaturedVideo video={videos[0]} /> : <VideoCards videos={videos.slice(0, SHOWN.videos)} />}
         </section>
       )}
 
       <section className="band section" id="gallery">
-        <GalleryView {...gallery} limit={SHOWN.photos} />
+        <div className="block">
+          <GalleryView {...gallery} limit={SHOWN.photos} />
+        </div>
       </section>
 
       <section className="band section" id="writing">
-        <div className="sectionHead" data-reveal>
-          <h2>Latest writing</h2>
-          {articles.length > SHOWN.posts && <Link href="/blogs">Explore more <FiArrowUpRight /></Link>}
+        <div className="block">
+          <div className="sectionHead" data-reveal>
+            <h2>Latest writing</h2>
+            {articles.length > SHOWN.posts && <Link href="/blogs">Explore more <FiArrowUpRight /></Link>}
+          </div>
+          <ArticleRows articles={articles.slice(0, SHOWN.posts)} />
         </div>
-        <ArticleRows articles={articles.slice(0, SHOWN.posts)} />
       </section>
 
       <Contact />

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { glideTo } from './smooth-scroll';
 
 /** The sections of the home page, in order, and the page that shows more of each. */
 const sections = [
@@ -80,7 +81,15 @@ export default function Header() {
       <nav ref={nav} aria-label="Main">
         <span ref={pill} className="pill" aria-hidden />
         {sections.map(({ id, label }) => (
-          <Link key={id} href={`/#${id}`} aria-current={active === id ? 'location' : undefined}>
+          <Link
+            key={id}
+            href={`/#${id}`}
+            aria-current={active === id ? 'location' : undefined}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              if (pathname === '/' && glideTo(id)) e.preventDefault();
+            }}
+          >
             {label}
           </Link>
         ))}
