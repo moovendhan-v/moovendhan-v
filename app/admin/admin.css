@@ -26,8 +26,8 @@ body:has(.adminApp,.signin) .frame{width:100%;border:0}
 .topbar p.pending{color:var(--accent)}
 .topbar p.error{color:#ff8a80;flex-basis:100%;order:3}
 .topbar p a{text-decoration:underline}
-.save{padding:11px 20px;border-radius:10px;background:var(--accent);color:#04140b;font-weight:650}
-.save:hover{color:#04140b;filter:brightness(1.08)}
+.save{padding:11px 20px;border-radius:10px;background:var(--accent);color:#04161b;font-weight:650}
+.save:hover{color:#04161b;filter:brightness(1.08)}
 .adminApp button:disabled{opacity:.35;cursor:default}
 
 .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}

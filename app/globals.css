@@ -1,5 +1,5 @@
 @import '@fontsource-variable/inter';
-:root{color-scheme:dark;--paper:#060606;--glass:#141416f2;--white:#f7f7f8;--muted:#c2c1c4;--line:#484848;--accent:#3ddc84;--pad:clamp(22px,3.35vw,54px);--ease:cubic-bezier(.2,.72,.18,1);font:16px 'Inter Variable',Inter,Arial,sans-serif;background:var(--paper);color:var(--white);letter-spacing:-.02em}
+:root{color-scheme:dark;--paper:#060606;--glass:#141416f2;--white:#f7f7f8;--muted:#c2c1c4;--line:#484848;--accent:#38d6f5;--pad:clamp(22px,3.35vw,54px);--ease:cubic-bezier(.2,.72,.18,1);font:16px 'Inter Variable',Inter,Arial,sans-serif;background:var(--paper);color:var(--white);letter-spacing:-.02em}
 *{box-sizing:border-box}
 body{overflow-x:clip}
 h1,h2,h3,p{margin:0;text-wrap:pretty}
