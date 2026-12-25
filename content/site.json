@@ -17,16 +17,16 @@
   },
   "projects": [
     {
+      "name": "TaskFlow",
+      "description": "Manage projects, sprints, team chat and docs in one place.",
+      "href": "https://taskflow.cybertechmind.com/",
+      "image": "/images/taskflow.webp"
+    },
+    {
       "name": "md2slides",
       "description": "Turn Markdown into slides synced with GitHub.",
       "href": "https://md2slides.cybertechmind.com/",
       "image": "/images/slides.webp"
-    },
-    {
-      "name": "CyberTechMind",
-      "description": "Practical guides to AWS, security and backend development.",
-      "href": "https://www.cybertechmind.com/",
-      "image": "/images/blog.webp"
     },
     {
       "name": "md2docs",
@@ -35,10 +35,10 @@
       "image": "/images/docs.webp"
     },
     {
-      "name": "TaskFlow",
-      "description": "Manage projects, sprints, team chat and docs in one place.",
-      "href": "https://taskflow.cybertechmind.com/",
-      "image": "/images/taskflow.webp"
+      "name": "CyberTechMind",
+      "description": "Practical guides to AWS, security and backend development.",
+      "href": "https://www.cybertechmind.com/",
+      "image": "/images/blog.webp"
     }
   ],
   "about": {
@@ -73,6 +73,7 @@
   "stack": [
     {
       "group": "Cloud and DevOps",
+      "summary": "Infrastructure as code, containers and CI/CD pipelines on AWS.",
       "items": [
         {
           "name": "AWS",
@@ -106,11 +107,11 @@
           "name": "Ubuntu",
           "icon": "/icons/ubuntu.svg"
         }
-      ],
-      "summary": "Infrastructure as code, containers and CI/CD pipelines on AWS."
+      ]
     },
     {
       "group": "Backend and web",
+      "summary": "APIs, typed backends and the interfaces on top of them.",
       "items": [
         {
           "name": "Node.js",
@@ -148,11 +149,11 @@
           "name": "GraphQL",
           "icon": "/icons/graphql.svg"
         }
-      ],
-      "summary": "APIs, typed backends and the interfaces on top of them."
+      ]
     },
     {
       "group": "Databases",
+      "summary": "Relational data, documents and caching.",
       "items": [
         {
           "name": "PostgreSQL",
@@ -166,8 +167,7 @@
           "name": "Redis",
           "icon": "/icons/redis.svg"
         }
-      ],
-      "summary": "Relational data, documents and caching."
+      ]
     }
   ],
   "gallery": {
