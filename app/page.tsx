@@ -1,20 +1,28 @@
 import Link from 'next/link';
 import { FiArrowDown, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { ArticleRows, FeaturedVideo, VideoCards } from '@/components/cards';
+import Contact from '@/components/contact';
+import GalleryView from '@/components/gallery-view';
+import Tech from '@/components/tech';
 import { External, stagger } from '@/components/ui';
 import { content } from '@/lib/content';
+import { media } from '@/lib/media';
 import { getArticles } from '@/lib/posts';
 
 export const revalidate = 3600;
 
+/** How much of each collection the home page shows before "Explore more". */
+const SHOWN = { videos: 2, photos: 6, posts: 3 };
+
 export default async function Home() {
-  const { profile, socials, projects, about, stack } = content;
-  const articles = (await getArticles()).slice(0, 3);
+  const { profile, socials, projects, about, stack, videos, gallery } = content;
+  const articles = await getArticles();
 
   return (
     <>
       <section className="hero band">
-        <img className="portrait" alt={profile.name} src={profile.photo} fetchPriority="high" />
+        <img className="portrait" alt={profile.name} src={media(profile.photo)} fetchPriority="high" />
         <div className="intro enter">
           <div className="location"><FiMapPin /> {profile.location}</div>
           <h1>{profile.name}<em>.</em></h1>
@@ -29,14 +37,14 @@ export default async function Home() {
       </section>
 
       <section className="band section" id="projects">
-        <div className="sectionHead">
+        <div className="sectionHead" data-reveal>
           <h2>Selected projects</h2>
           <External href={socials.github}>GitHub <FiArrowUpRight /></External>
         </div>
         <div className="cards">
           {projects.map((item, i) => (
-            <External key={item.href} href={item.href} className="project glass enter" style={stagger(i + 1)}>
-              <div className="cover"><img src={item.image} alt="" loading={i < 4 ? 'eager' : 'lazy'} /></div>
+            <External key={item.href} href={item.href} className="project glass" data-reveal style={stagger(i)}>
+              <div className="cover"><img src={media(item.image)} alt="" loading="lazy" /></div>
               <div className="caption">
                 <h3>{item.name} <FiArrowUpRight /></h3>
                 <p>{item.description}</p>
@@ -47,10 +55,21 @@ export default async function Home() {
       </section>
 
       <section className="band section" id="about">
-        <div className="sectionHead"><h2>Who I am</h2></div>
+        <div className="sectionHead" data-reveal><h2>Who I am</h2></div>
+        {about.image && (
+          <img
+            className="aboutBanner"
+            data-reveal
+            src={media(about.image)}
+            alt="AWS Cloud: developer, DevOps, security and system design. www.cybertechmind.com"
+            width={1584}
+            height={396}
+            loading="lazy"
+          />
+        )}
         <div className="about">
-          <div>{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-          <dl className="timeline glass">
+          <div data-reveal>{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+          <dl className="timeline glass" data-reveal style={stagger(2)}>
             {about.timeline.map((item) => (
               <div key={item.title}>
                 <dt>{item.title}<span>{item.detail}</span></dt>
@@ -62,40 +81,37 @@ export default async function Home() {
       </section>
 
       <section className="band section" id="technologies">
-        <div className="sectionHead"><h2>Technologies I master</h2></div>
-        {stack.map((group) => (
-          <div className="stackGroup" key={group.group}>
-            <h3>{group.group}</h3>
-            <ul className="chips">
-              {group.items.map((item) => (
-                <li key={item.name} className="glass">
-                  {item.icon && <img src={item.icon} alt="" loading="lazy" />}
-                  {item.name}
-                </li>
-              ))}
-            </ul>
+        <div className="sectionHead" data-reveal><h2>Technologies I master</h2></div>
+        <Tech groups={stack} />
+      </section>
+
+      {videos.length > 0 && (
+        <section className="band section" id="videos">
+          <div className="sectionHead" data-reveal>
+            <h2>Videos</h2>
+            {videos.length > SHOWN.videos ? (
+              <Link href="/youtube">Explore more <FiArrowUpRight /></Link>
+            ) : (
+              <External href={socials.youtube}>Visit channel <FiArrowUpRight /></External>
+            )}
           </div>
-        ))}
+          {videos.length === 1 ? <FeaturedVideo video={videos[0]} /> : <VideoCards videos={videos.slice(0, SHOWN.videos)} />}
+        </section>
+      )}
+
+      <section className="band section" id="gallery">
+        <GalleryView {...gallery} limit={SHOWN.photos} />
       </section>
 
       <section className="band section" id="writing">
-        <div className="sectionHead">
+        <div className="sectionHead" data-reveal>
           <h2>Latest writing</h2>
-          <Link href="/blogs">All posts <FiArrowUpRight /></Link>
+          {articles.length > SHOWN.posts && <Link href="/blogs">Explore more <FiArrowUpRight /></Link>}
         </div>
-        <div className="list">
-          {articles.map((a) => (
-            <External className="article" key={a.href} href={a.href}>
-              <img alt="" src={a.image} loading="lazy" />
-              <div>
-                <small>{a.category}</small>
-                <h3>{a.title}</h3>
-              </div>
-              <FiArrowUpRight />
-            </External>
-          ))}
-        </div>
+        <ArticleRows articles={articles.slice(0, SHOWN.posts)} />
       </section>
+
+      <Contact />
     </>
   );
 }

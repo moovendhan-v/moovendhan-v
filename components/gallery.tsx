@@ -1,11 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { FiChevronLeft, FiChevronRight, FiMaximize2, FiPlay, FiX } from 'react-icons/fi';
-import { PageHeading, stagger } from './ui';
+import { stagger } from './ui';
+import { media } from '@/lib/media';
 import type { Content } from '@/lib/schema';
 
-export default function Gallery({ intro, film, items }: Content['gallery']) {
+/** Photo grid with a lightbox. `head` is rendered above it and receives the film button. */
+export default function Gallery({ film, items, limit, head }: Pick<Content['gallery'], 'film' | 'items'> & {
+  limit?: number;
+  head: (filmButton: ReactNode) => ReactNode;
+}) {
   const [selected, setSelected] = useState<number | 'film' | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const move = (by: number) =>
@@ -18,21 +23,21 @@ export default function Gallery({ intro, film, items }: Content['gallery']) {
 
   return (
     <>
-      <PageHeading title="Gallery" info={intro}>
-        {film && (
+      {head(
+        film && (
           <button className="btn" onClick={() => setSelected('film')}>
             <FiPlay /> Play short film
           </button>
-        )}
-      </PageHeading>
-      <section className="band section mosaic">
-        {items.map((item, i) => (
-          <button key={item.image + i} className="photo enter" style={stagger(i)} onClick={() => setSelected(i)}>
-            <img alt={item.alt} src={item.image} />
+        )
+      )}
+      <div className="mosaic">
+        {items.slice(0, limit).map((item, i) => (
+          <button key={item.image + i} className="photo" data-reveal style={stagger(i % 3)} onClick={() => setSelected(i)}>
+            <img alt={item.alt} src={media(item.image)} loading="lazy" />
             <span className="glass">{item.title} <FiMaximize2 /></span>
           </button>
         ))}
-      </section>
+      </div>
       <dialog
         aria-label="Gallery viewer"
         ref={modal}
@@ -49,7 +54,7 @@ export default function Gallery({ intro, film, items }: Content['gallery']) {
           <button className="close glass" aria-label="Close" onClick={() => modal.current?.close()}><FiX /></button>
           {current && (
             <>
-              <img key={current.image} src={current.image} alt={current.alt} className="enter" />
+              <img key={current.image} src={media(current.image)} alt={current.alt} className="enter" />
               <div className="slideNav">
                 <button aria-label="Previous photo" onClick={() => move(-1)}><FiChevronLeft /></button>
                 <span aria-live="polite">{current.title} · {(selected as number) + 1} / {items.length}</span>

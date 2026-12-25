@@ -31,6 +31,11 @@ Or deploy from your computer: `npx cf auth login`, then `npm run deploy`.
    `SESSION_SECRET` (32 or more random characters), each with the type **Secret**.
 3. Open `https://<your domain>/admin`.
 
+## Blog and photos
+
+New posts on the blog appear by themselves, from its public feed. Photos in `public/uploads` and `public/images` are
+served from this repository through jsDelivr, so this repository must stay public.
+
 ## Edit the site
 
 Sign in at `/admin`, change what you want and press **Save changes**. That makes one commit on `main` with

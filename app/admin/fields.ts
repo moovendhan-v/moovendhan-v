@@ -25,17 +25,18 @@ export const fields: Field[] = [
       image('image', 'Photo'), text('title', 'Caption'), text('alt', 'Description for screen readers'),
     ] },
   ] },
-  { key: 'articles', label: 'Blog cards', type: 'list', fields: [
+  { key: 'articles', label: 'Blog cards (new posts appear by themselves; edit here to rename or re-picture one)', type: 'list', fields: [
     text('title', 'Title'), text('category', 'Topic'), text('href', 'Link'), image('image', 'Image'),
   ] },
   { key: 'about', label: 'Who I am', type: 'group', fields: [
+    image('image', 'Banner (empty hides it)'),
     { key: 'paragraphs', label: 'Text (leave a blank line between paragraphs)', type: 'paragraphs' },
     { key: 'timeline', label: 'Work, education and certificates', type: 'list', fields: [
       text('title', 'Title'), text('detail', 'Where'), text('period', 'When'),
     ] },
   ] },
   { key: 'stack', label: 'Technologies', type: 'list', fields: [
-    text('group', 'Group'),
+    text('group', 'Group'), text('summary', 'One line about this group'),
     { key: 'items', label: 'Technologies', type: 'list', fields: [text('name', 'Name'), image('icon', 'Icon')] },
   ] },
   { key: 'socials', label: 'Links', type: 'group', fields: [

@@ -3,77 +3,89 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FiArrowUpRight, FiBookOpen, FiChevronDown, FiCpu, FiGrid, FiUser, FiYoutube } from 'react-icons/fi';
 
-const explore = [
-  { href: '/#about', label: 'About', Icon: FiUser },
-  { href: '/#technologies', label: 'Technologies', Icon: FiCpu },
-  { href: '/gallery', label: 'Gallery', Icon: FiGrid },
-  { href: '/youtube', label: 'YouTube', Icon: FiYoutube },
-  { href: '/blogs', label: 'Blog', Icon: FiBookOpen },
+/** The sections of the home page, in order, and the page that shows more of each. */
+const sections = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'technologies', label: 'Tech' },
+  { id: 'videos', label: 'Videos', page: '/youtube' },
+  { id: 'gallery', label: 'Gallery', page: '/gallery' },
+  { id: 'writing', label: 'Blog', page: '/blogs' },
+  { id: 'contact', label: 'Contact', page: '/contact' },
 ];
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const container = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState('');
+  const nav = useRef<HTMLElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // On the home page, follow the section being read.
   useEffect(() => {
-    const dismiss = (e: PointerEvent) => {
-      if (!container.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) {
-        setOpen(false);
-        toggle.current?.focus();
+    if (pathname !== '/') {
+      setActive(sections.find((s) => s.page === pathname)?.id ?? '');
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = innerHeight * 0.4;
+      let current = '';
+      for (const { id } of sections) {
+        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line) current = id;
       }
+      // The last section may be too short to reach the line.
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
     };
-    document.addEventListener('pointerdown', dismiss);
-    document.addEventListener('keydown', escape);
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
     return () => {
-      document.removeEventListener('pointerdown', dismiss);
-      document.removeEventListener('keydown', escape);
+      cancelAnimationFrame(frame);
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', schedule);
     };
-  }, [open]);
+  }, [pathname]);
+
+  // Slide the highlight to the current link, and keep that link in view on narrow screens.
+  useEffect(() => {
+    const move = () => {
+      const bar = nav.current;
+      const mark = pill.current;
+      if (!bar || !mark) return;
+      const link = bar.querySelector<HTMLElement>('[aria-current]');
+      mark.style.opacity = link ? '1' : '0';
+      if (!link) return;
+      mark.style.width = `${link.offsetWidth}px`;
+      mark.style.transform = `translateX(${link.offsetLeft}px)`;
+      // Scrolls the bar only; scrollIntoView would also move the page.
+      bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    move();
+    addEventListener('resize', move);
+    document.fonts?.ready.then(move);
+    return () => removeEventListener('resize', move);
+  }, [active]);
 
   return (
     <header className="band header">
       <Link href="/" aria-label="Moovendhan home" className="logo">MV</Link>
-      <nav aria-label="Main">
-        <Link href="/#projects">Projects</Link>
-        <div
-          ref={container}
-          className="menu"
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-          }}
-        >
-          <button
-            ref={toggle}
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="explore"
-            className={explore.some((p) => p.href === pathname) ? 'current' : ''}
-          >
-            Explore <FiChevronDown />
-          </button>
-          {open && (
-            <div className="dropdown glass" id="explore">
-              {explore.map(({ href, label, Icon }) => (
-                <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>
-                  <Icon />
-                  {label}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-        <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>
-          Contact <FiArrowUpRight />
-        </Link>
+      <nav ref={nav} aria-label="Main">
+        <span ref={pill} className="pill" aria-hidden />
+        {sections.map(({ id, label }) => (
+          <Link key={id} href={`/#${id}`} aria-current={active === id ? 'location' : undefined}>
+            {label}
+          </Link>
+        ))}
       </nav>
+      <span className="progress" aria-hidden />
     </header>
   );
 }

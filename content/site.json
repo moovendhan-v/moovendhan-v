@@ -42,6 +42,7 @@
     }
   ],
   "about": {
+    "image": "/uploads/about-aws-cloud.webp",
     "paragraphs": [
       "I’m a backend and DevOps engineer working where cloud infrastructure, security and automation meet. I design AWS architectures, build CI/CD pipelines and write infrastructure as code with Terraform.",
       "Outside of engineering I run CyberTechMind, where I break down cloud and security topics for a wider audience."
@@ -105,7 +106,8 @@
           "name": "Ubuntu",
           "icon": "/icons/ubuntu.svg"
         }
-      ]
+      ],
+      "summary": "Infrastructure as code, containers and CI/CD pipelines on AWS."
     },
     {
       "group": "Backend and web",
@@ -146,7 +148,8 @@
           "name": "GraphQL",
           "icon": "/icons/graphql.svg"
         }
-      ]
+      ],
+      "summary": "APIs, typed backends and the interfaces on top of them."
     },
     {
       "group": "Databases",
@@ -163,13 +166,44 @@
           "name": "Redis",
           "icon": "/icons/redis.svg"
         }
-      ]
+      ],
+      "summary": "Relational data, documents and caching."
     }
   ],
   "gallery": {
-    "intro": "Lines of Code · A developer’s night, from dusk to dawn.",
+    "intro": "Treks, portraits and late nights.",
     "film": "/preview.mp4",
     "items": [
+      {
+        "image": "/uploads/trek-ladder.webp",
+        "title": "Hill trek",
+        "alt": "Climbing down a steep ladder on a forested hill"
+      },
+      {
+        "image": "/uploads/silhouette-laptop.webp",
+        "title": "Night build",
+        "alt": "Silhouette with a laptop against a blue softbox"
+      },
+      {
+        "image": "/uploads/silhouette-profile.webp",
+        "title": "Look up",
+        "alt": "Profile silhouette against a bright softbox"
+      },
+      {
+        "image": "/uploads/portrait-stripes.webp",
+        "title": "Low light",
+        "alt": "Portrait in a striped T-shirt against a dark blue wall"
+      },
+      {
+        "image": "/uploads/selfie-mask.webp",
+        "title": "Lockdown days",
+        "alt": "Selfie with a face covering in front of a carved wooden door"
+      },
+      {
+        "image": "/uploads/selfie-shades.webp",
+        "title": "Sunday shades",
+        "alt": "Selfie in mirrored sunglasses"
+      },
       {
         "image": "/images/rain.webp",
         "title": "Monsoon shift",
@@ -212,52 +246,70 @@
   ],
   "articles": [
     {
-      "category": "AWS",
-      "title": "Run AWS locally with the AWS emulator",
-      "href": "https://www.cybertechmind.com/2026/11/aws-emulator-is-here-local-aws-with-no.html",
-      "image": "/images/aws.webp"
-    },
-    {
       "category": "Backend",
-      "title": "My production TypeScript stack",
+      "title": "My production-ready TypeScript stack",
       "href": "https://www.cybertechmind.com/2026/11/production-ready-typescript-full-stack-tech-stack.html",
-      "image": "/images/code.webp"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwBvrDL3AbiSsNUK3oaOMcFKikVAtaSvlP42UFmqpaA27dTwVcMhbYYvGnHV1cCPeY-CWQ8lHOeDQuk11WlM3piRuvzqbkxhn31wvTwfl1zvu1vi7QZBs52XM2DmWeVHDzroaTIKOfgN59Jl5Dvcun-VKgKt5rm-IClqJP9eWvExhdjJwb0clC4oxRzggs/s640/My%20Favourite%20Development%20Stack%20Infographic.png"
+    },
+    {
+      "category": "AWS",
+      "title": "AWS Emulator: local AWS with no account and no bill",
+      "href": "https://www.cybertechmind.com/2026/11/aws-emulator-is-here-local-aws-with-no.html",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjs82MfJHl77Ce6fd6k8Q9p_XXu9XDL8alm8oLMB3lbbKUw9Bj3WKCdN0Qn3eMgcVOPC9V7siaOIZ14e-BfeNet8TULIELBe27Cn6f6qRPgMbftzfO028yJOk4EUGtYIV_FV2c1durXY6H-4cotmswoxYlgyIXDWzrEFn4cBiHDmeRRNyoLKjiAd5KWbWgv/s640/AWS%20Emulator_%20Test%20Locally.png"
     },
     {
       "category": "Tools",
-      "title": "From Markdown to slides with GitHub",
+      "title": "md2slides: Markdown to slide decks, synced to GitHub",
       "href": "https://www.cybertechmind.com/2026/10/markdown-to-slides-github.html",
-      "image": "/images/slides.webp"
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjWU_jRiHooMa6gLySitGufWcO-KbObpSmzgqgMAeMZzhwuF-z8ZdrPNpiJCDSuH5HlfBZmMAPMjGFWkxqldhOI1T57qIqWBWLvhrmwEmX0M6MKH9dpdrFLCEJOf5a4PDV8gRCLFqzEKFFciMQiCN0Ornp1LwUf9xHXQcJz9vnavHBzvZvESh7syuirr7-4=s640"
     },
     {
       "category": "Tools",
-      "title": "Convert Markdown to Word and PDF",
+      "title": "Convert Markdown to Word and PDF for free",
       "href": "https://www.cybertechmind.com/2026/07/markdown-to-word-pdf.html",
-      "image": "/images/docs.webp"
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhSvgRdcwBY4lAYvNM2Br1p8meaMo3RFMnRzSnpL1WK8ZVA3fIpwuN9YFiJm-ced43ve9JFVNi0H3rZEMtld8ZdQwVsvXuSgo-s7vsjwgKPijKIdwQ2TcyuJovCyIMihSu_YuHsD65x0HKUSlcZ3EdX4QDbWHMk90AwCyOJdyVRL1BY2BcR19AL4H6-8gOj=s640"
     },
     {
       "category": "Backend",
-      "title": "When to use the HTTP QUERY method",
+      "title": "What is the HTTP QUERY method?",
       "href": "https://www.cybertechmind.com/2026/07/http-query-method-explained-rfc-10008.html",
-      "image": "/images/server.webp"
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEix1mU2scosQIYRErcHjyOZrRQchBZxKuBo3wXVY3Ot4UcYzHIJu_rTyUjJlOjvOhmKo9DIM9hFnCYbaw_9pTAhm5ElucdgIOBEPMlPiaEJB1_MfYjJxWUU9MWVdA7vbnzCXjbWgqp1Dtswf4KANeJ83E453yBJVx9mg8q6kOjDmQE6_Y5lj6AQQXxoy70M=s640"
     },
     {
       "category": "Backend",
-      "title": "Cursor or offset pagination?",
+      "title": "Cursor vs offset pagination",
       "href": "https://www.cybertechmind.com/2026/05/cursor-based-vs-offset-based-pagination.html",
-      "image": "/images/metro.webp"
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgyZy2clEEs6Lt2HPLs6et1jYJtVUFusJLtgc1RGe5NdHYTAHXLq1vBWCDiXxq7NY2v9RvhutCv2AjYgsbaW3o0K0ao63BK1rEYIL9YUhAc3J26f5zjc4flQPk-3WdhQuOL2IAYssTstygmWqSLlOJP69lgi7qs9mfyxOzKVyoTUhYKzx0EaSP0krXkoDuU=s640"
     },
     {
       "category": "Security",
-      "title": "JWT authentication with HTTP-only cookies",
+      "title": "Secure JWT auth with React and HTTP-only cookies",
       "href": "https://www.cybertechmind.com/2025/12/secure-jwt-auth-http-only-cookies.html",
-      "image": "/images/roof.webp"
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEh7bIjFmtXq4NO0Cozjdcdpo7QoyXG9xygp_ix8Gq3E6vQfyi7Vt_X1lfGdxzlqe0R6o-CF9OvVRmAJxxnbZgdZxojBvqyXMr_o26TebnOSAQVAzyZ8K_bHGF7J03e2C3Ec6IjyuaRsnxS8VnBr38md8DXgA2e_1DnR08moeEKH5zaRXZ9Hfd32kkSNJgbj=s640"
     },
     {
       "category": "AWS",
-      "title": "Connect GitHub Actions to AWS with OIDC",
+      "title": "Secure CI/CD: GitHub OIDC with AWS and Terraform",
       "href": "https://www.cybertechmind.com/2025/09/github-oidc-aws-terraform.html",
-      "image": "/images/sunrise.webp"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgs1evuMzKy_PIGSw4u4mj0kwFGuSoorGJNj6P4ReM29KsmcWS-GSAmEfS209QGktk48SVkyeZp9pyc4AUI6J6wxX13Y4M4tzVuz6g677d3AuOnBbcVjzXYb19vKySREWXiMqpZH5gc9mZ2vFJ9Wz-f77Ud4OtwWhyD1t7Fi6HCJ6Ji1RNeCOlsbge1_bBP/s640/ChatGPT%20Image%20Sep%208,%202025,%2008_54_31%20AM.png"
+    },
+    {
+      "category": "Security",
+      "title": "OWASP Top 10 every developer should know",
+      "href": "https://www.cybertechmind.com/2025/07/owasp-top-10-vulnerabilities-guide.html",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWpKadop09GjXEyGxsN-YY8QxFurdlg7ohO3vzmVifn6XCY-jCgWfGJLkYOEGF4annU8BY1hT4hyphenhyphenonHIyN0pxILEKy1rIHctjfnmvG3LaJeYPjaavzNx6GQNHWQ_7l-IBc9nXi6U_J7xtL2m6wYrGkKmH8u1Quzde1DTwvhF6smhnC2V2pGxComF8NXt1l/s640/1.png"
+    },
+    {
+      "category": "Backend",
+      "title": "PostgreSQL transactions: BEGIN, COMMIT, ROLLBACK",
+      "href": "https://www.cybertechmind.com/2025/03/postgress-transactions.html",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjX-62gZqDt3aVGokZ_DIKvyi-Tejvto-xHmudnMjSbJhf69kH__btJcNnuraT64iJiI6id41b03SW-AcIFHeYj0epdZ9Ix-FDAkvme64Mo7cHaLiLD3AhcNmsD7WWu1jh2wstEeDYV5CIKOsS0l4zm41ZauoroMg4FxVUGcGJkzOQp_c6SVtJgywdyFfE8/s640/cybertechmind%20postgress%20sql%20transactions.png"
+    },
+    {
+      "category": "Security",
+      "title": "Preventing SQL injection in Node.js",
+      "href": "https://www.cybertechmind.com/2025/02/preventing-sql-injection-in-nodejs-with.html",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhNLTNLFGYuDEEak7TJWbe1pBIrlvOfV1uHMMkw5WlisSc1x7LSzBAnug1bXhAAgMxH2FysuH8bv4PXi_2ZUlrHmdayRP0J1HC2vQ9YxrfDrxmkja33YYvZkWsT7zZhmMJFL2Co55Oao9qZtthxXeqNPil7VGl517a5AuqAdcsqm4quIqAcVpqrKe4U6LsQ=s640"
     }
   ]
 }

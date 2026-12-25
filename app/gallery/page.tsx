@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
-import Gallery from '@/components/gallery';
+import GalleryView from '@/components/gallery-view';
 import { content } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Gallery' };
 
 export default function Page() {
-  return <Gallery {...content.gallery} />;
+  return (
+    <div className="band galleryPage">
+      <GalleryView {...content.gallery} />
+    </div>
+  );
 }

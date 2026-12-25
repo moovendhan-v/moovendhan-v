@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import Header from '@/components/header';
 import Analytics from '@/components/analytics';
+import Reveal from '@/components/reveal';
 import { content } from '@/lib/content';
 
 const { profile, socials } = content;
@@ -45,13 +46,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="band">
             <Link href="/">{profile.name}</Link>
             <div>
-              <Link href="/gallery">Gallery</Link>
-              <Link href="/youtube">YouTube</Link>
-              <Link href="/blogs">Blog</Link>
-              <Link href="/contact">Contact</Link>
+              <Link href="/#gallery">Gallery</Link>
+              <Link href="/#videos">YouTube</Link>
+              <Link href="/#writing">Blog</Link>
+              <Link href="/#contact">Contact</Link>
             </div>
           </footer>
         </div>
+        <Reveal />
         <Analytics />
       </body>
     </html>

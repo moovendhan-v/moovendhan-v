@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fields, type Field } from './fields';
+import { media } from '@/lib/media';
 
 type Data = Record<string, any>;
 /** Edits are functions of the latest value, so a slow upload never overwrites what was typed meanwhile. */
@@ -133,7 +134,7 @@ export default function Editor({ login, repo, branch }: { login: string; repo: s
         </label>
         {field.type === 'image' && (
           <div className="upload">
-            {value && <img src={uploads.current.get(value)?.preview ?? value} alt="" />}
+            {value && <img src={uploads.current.get(value)?.preview ?? media(value)} alt="" />}
             <label className="small">
               Upload image
               <input
