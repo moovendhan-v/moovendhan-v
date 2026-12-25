@@ -4,20 +4,17 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 const GLYPHS = '01<>[]{}/\\$#&*=+;:_|ABCDEF';
-const SNIPPETS = ['$ sudo', '0x3F', '>_', '{ }', '&&', 'λ', 'ssh', '0101', 'chmod +x', 'aws s3', '=>', 'git push'];
 const pick = (from: ArrayLike<string>) => from[Math.floor(Math.random() * from.length)];
 
-/** Code rain behind the page, and bits of code that follow the mouse. */
+/** Code rain behind the page. */
 export default function Hacker() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const layer = useRef<HTMLDivElement>(null);
   const off = usePathname() === '/admin';
 
   useEffect(() => {
     const screen = canvas.current;
-    const box = layer.current;
     const ink = screen?.getContext('2d');
-    if (off || !screen || !box || !ink || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (off || !screen || !ink || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const STEP = 20;
     let drops: number[] = [];
@@ -53,40 +50,12 @@ export default function Hacker() {
     };
     frame = requestAnimationFrame(draw);
 
-    let last = { x: 0, y: 0 };
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || Math.hypot(e.clientX - last.x, e.clientY - last.y) < 80) return;
-      last = { x: e.clientX, y: e.clientY };
-      // The tech list has its own effect under the cursor.
-      if ((e.target as Element).closest('.tech') || box.childElementCount > 30) return;
-      const bit = document.createElement('span');
-      bit.textContent = pick(SNIPPETS);
-      box.appendChild(bit);
-      const at = (y: number) => `translate(${e.clientX + 14}px,${e.clientY + y}px)`;
-      bit.animate(
-        [
-          { transform: at(10), opacity: 0 },
-          { opacity: 1, offset: 0.15 },
-          { transform: at(55), opacity: 0 },
-        ],
-        { duration: 800, easing: 'ease-out', fill: 'both' }
-      ).onfinish = () => bit.remove();
-    };
-    addEventListener('pointermove', move, { passive: true });
-
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener('resize', resize);
-      removeEventListener('pointermove', move);
       ink.clearRect(0, 0, screen.width, screen.height);
-      box.replaceChildren();
     };
   }, [off]);
 
-  return (
-    <>
-      <canvas className="codeRain" ref={canvas} aria-hidden />
-      <div className="particles" ref={layer} aria-hidden />
-    </>
-  );
+  return <canvas className="codeRain" ref={canvas} aria-hidden />;
 }

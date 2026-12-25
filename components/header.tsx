@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { glideTo } from './smooth-scroll';
 
 /** The sections of the home page, in order, and the page that shows more of each. */
 const sections = [
@@ -15,6 +14,15 @@ const sections = [
   { id: 'writing', label: 'Blog', page: '/blogs' },
   { id: 'contact', label: 'Contact', page: '/contact' },
 ];
+
+/** Scrolls to a section of this page. Returns false if it is not here, so the link can do its normal job. */
+function glideTo(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  history.replaceState(history.state, '', `#${id}`);
+  return true;
+}
 
 export default function Header() {
   const pathname = usePathname();

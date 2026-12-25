@@ -274,6 +274,11 @@ p{color:#cfcdd2}
 .techPanels li.near img,.techPanels li.near i{box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 40%,transparent),0 0 0 1px #ffffff55}
 @media(max-width:700px){.techPanels ul{padding:18px 8px;gap:8px 2px;min-height:0}.techPanels li{width:78px;font-size:12px}.techPanels img,.techPanels i{width:48px;height:48px}}
 
-.particles{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
-.particles span{position:absolute;left:0;top:0;white-space:nowrap;color:var(--accent);font:13px ui-monospace,Menlo,Consolas,monospace;text-shadow:0 0 8px currentColor}
 .codeRain{position:fixed;left:0;top:0;z-index:-1;opacity:.2;pointer-events:none}
+
+/* Each home section fills the screen, so that it can lock under the header (components/section-lock.tsx). */
+@media (min-width:851px) and (min-height:600px){
+  .hero,main>.section,#contact{min-height:calc(100svh - clamp(68px,5.25vw,86px))}
+  main>.section{display:flex;flex-direction:column;justify-content:center}
+  #contact{align-content:center}
+}

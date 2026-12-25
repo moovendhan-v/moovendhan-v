@@ -5,7 +5,6 @@ import Header from '@/components/header';
 import Hacker from '@/components/hacker';
 import Analytics from '@/components/analytics';
 import Reveal from '@/components/reveal';
-import SmoothScroll from '@/components/smooth-scroll';
 import { content } from '@/lib/content';
 import { media } from '@/lib/media';
 
@@ -62,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
         </div>
         <Hacker />
-        <SmoothScroll />
         <Reveal />
         <Analytics />
       </body>
