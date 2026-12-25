@@ -4,7 +4,7 @@ import { FeaturedVideo, VideoCards } from '@/components/cards';
 import { External, PageHeading } from '@/components/ui';
 import { content } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'YouTube', description: `Videos from ${content.profile.name}'s channel.` };
+export const metadata: Metadata = { title: 'YouTube', description: `Videos from ${content.profile.name}'s channel, CyberTechMind.` };
 
 export default function YouTube() {
   const [first, ...more] = content.videos;

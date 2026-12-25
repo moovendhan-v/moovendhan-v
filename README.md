@@ -2,9 +2,9 @@
   <img width="100%" alt="AWS Cloud: developer, DevOps, security and system design. www.cybertechmind.com" src="https://github.com/user-attachments/assets/a291c96a-f9fd-41bf-93a2-28d689dc9ba6" />
 </a>
 
-# Hi, I'm Moovendhan 👋
+# Hi, I'm Moovendhan V 👋
 
-**AWS Cloud & Backend Engineer** from Puducherry, India. I build cloud infrastructure, APIs and developer tools.
+**AWS Cloud & Backend Engineer** from Puducherry, India, also known as **CyberTechMind**. I build cloud infrastructure, APIs and developer tools.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-profile.cybertechmind.com-FF9900?style=flat-square&logo=googlechrome&logoColor=white)](https://profile.cybertechmind.com)
 [![Blog](https://img.shields.io/badge/Blog-CyberTechMind-E4572E?style=flat-square&logo=blogger&logoColor=white)](https://www.cybertechmind.com/)
