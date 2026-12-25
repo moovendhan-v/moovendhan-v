@@ -203,36 +203,6 @@
         "image": "/uploads/selfie-shades.webp",
         "title": "Sunday shades",
         "alt": "Selfie in mirrored sunglasses"
-      },
-      {
-        "image": "/images/rain.webp",
-        "title": "Monsoon shift",
-        "alt": "Writing code at a roadside tea stall in the rain"
-      },
-      {
-        "image": "/images/server.webp",
-        "title": "Server aisle",
-        "alt": "A developer between two rows of server racks"
-      },
-      {
-        "image": "/images/metro.webp",
-        "title": "Last metro",
-        "alt": "An empty train carriage after a long day"
-      },
-      {
-        "image": "/images/code.webp",
-        "title": "After midnight",
-        "alt": "Typing at a desk under a reading lamp"
-      },
-      {
-        "image": "/images/roof.webp",
-        "title": "City lights",
-        "alt": "A portrait on the terrace at night"
-      },
-      {
-        "image": "/images/sunrise.webp",
-        "title": "Daybreak",
-        "alt": "Closing a laptop on the rooftop at sunrise"
       }
     ]
   },
