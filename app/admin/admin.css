@@ -13,7 +13,7 @@ body:has(.adminApp,.signin) .frame{width:100%;border:0}
 .adminApp nav{display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow:auto;mask-image:none;font-size:15px}
 .adminApp nav button{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9c7cd;white-space:nowrap}
 .adminApp nav button:hover{background:#ffffff0a}
-.adminApp nav button[aria-current]{background:#ffaa381c;color:var(--accent)}
+.adminApp nav button[aria-current]{background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--accent)}
 .adminApp nav em{margin-left:auto;font-size:12px;color:#8d8b92;padding-left:8px}
 .account{margin-top:auto;display:grid;gap:4px;justify-items:start;padding:0 12px;color:#a9a7ae;font-size:14px}
 .account a,.account button{display:flex;gap:9px;min-height:34px;align-items:center}
@@ -26,8 +26,8 @@ body:has(.adminApp,.signin) .frame{width:100%;border:0}
 .topbar p.pending{color:var(--accent)}
 .topbar p.error{color:#ff8a80;flex-basis:100%;order:3}
 .topbar p a{text-decoration:underline}
-.save{padding:11px 20px;border-radius:10px;background:var(--accent);color:#141003;font-weight:650}
-.save:hover{color:#141003;filter:brightness(1.08)}
+.save{padding:11px 20px;border-radius:10px;background:var(--accent);color:#04140b;font-weight:650}
+.save:hover{color:#04140b;filter:brightness(1.08)}
 .adminApp button:disabled{opacity:.35;cursor:default}
 
 .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
@@ -40,7 +40,7 @@ body:has(.adminApp,.signin) .frame{width:100%;border:0}
 
 .imageField{display:flex;flex-direction:column;gap:7px;min-width:0}
 .adminApp label.dropzone{position:relative;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:12px;border:1px dashed #ffffff33;border-radius:12px;background:#101012;cursor:pointer;text-align:center}
-.dropzone:hover,.dropzone.over{border-color:var(--accent);background:#ffaa380d}
+.dropzone:hover,.dropzone.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .dropzone:focus-within{outline:2px solid var(--accent)}
 .dropzone>img{width:100%;height:130px;object-fit:contain}
 .dropzone>svg{font-size:26px;color:#77757c}
@@ -55,7 +55,7 @@ body:has(.adminApp,.signin) .frame{width:100%;border:0}
 .add{display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid #ffffff2b;border-radius:10px;font-size:14px}
 .listField>ul{display:grid;gap:10px;list-style:none;margin:0;padding:0}
 .listField li{border:1px solid #ffffff1c;border-radius:14px;background:#0f0f11;min-width:0}
-.listField li.open{border-color:#ffaa3866;background:#111113}
+.listField li.open{border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:#111113}
 .listField li>.group{padding:16px;border-top:1px solid #ffffff14}
 .row{display:flex;align-items:center;gap:8px;padding:8px}
 .pick{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left}
