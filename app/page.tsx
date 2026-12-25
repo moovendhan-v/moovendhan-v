@@ -4,10 +4,12 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { ArticleRows, FeaturedVideo, VideoCards } from '@/components/cards';
 import Contact from '@/components/contact';
 import GalleryView from '@/components/gallery-view';
+import JsonLd from '@/components/json-ld';
 import Tech from '@/components/tech';
 import { External, stagger } from '@/components/ui';
 import { content } from '@/lib/content';
 import { media } from '@/lib/media';
+import { profilePage } from '@/lib/person';
 import { getArticles } from '@/lib/posts';
 
 export const revalidate = 3600;
@@ -21,6 +23,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={profilePage} />
       <section className="hero band">
         <img className="portrait" alt={profile.name} src={media(profile.photo)} width={1697} height={927} fetchPriority="high" />
         <div className="intro enter">
@@ -58,7 +61,7 @@ export default async function Home() {
 
       <section className="band section" id="about">
         <div className="block">
-          <div className="sectionHead" data-reveal><h2>Who I am</h2></div>
+          <div className="sectionHead" data-reveal><h2>About {profile.name}</h2></div>
           {about.image && (
             <img
               className="aboutBanner"

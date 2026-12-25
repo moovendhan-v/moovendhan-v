@@ -77,7 +77,7 @@ export default function Header() {
 
   return (
     <header className="band header">
-      <Link href="/" aria-label="Moovendhan home" className="logo">MV</Link>
+      <Link href="/" aria-label="Moovendhan V home" className="logo">MV</Link>
       <nav ref={nav} aria-label="Main">
         <span ref={pill} className="pill" aria-hidden />
         {sections.map(({ id, label }) => (
