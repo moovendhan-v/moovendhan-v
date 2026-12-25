@@ -18,8 +18,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   if (session) return <Editor login={session.login} repo={config.repo} branch={config.branch} />;
 
   return (
-    <section className="band section admin">
-      <h2>Admin</h2>
+    <section className="signin">
+      <h1>Site admin</h1>
       {error && errors[error] && <p role="alert">{errors[error]}</p>}
       {isConfigured() ? (
         <>

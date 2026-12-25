@@ -1,43 +1,47 @@
 /** Describes the form. Each entry matches a key in content/site.json. */
 export type Field =
-  | { key: string; label: string; type: 'text' | 'textarea' | 'image' | 'paragraphs' }
-  | { key: string; label: string; type: 'group'; fields: Field[] }
-  | { key: string; label: string; type: 'list'; fields: Field[] };
+  | { key: string; label: string; hint?: string; type: 'text' | 'textarea' | 'image' | 'paragraphs' }
+  | { key: string; label: string; hint?: string; type: 'group'; fields: Field[] }
+  | { key: string; label: string; hint?: string; type: 'list'; item: string; layout?: 'grid'; fields: Field[] };
 
-const text = (key: string, label: string): Field => ({ key, label, type: 'text' });
-const image = (key: string, label: string): Field => ({ key, label, type: 'image' });
+const text = (key: string, label: string, hint?: string): Field => ({ key, label, hint, type: 'text' });
+const long = (key: string, label: string, hint?: string): Field => ({ key, label, hint, type: 'textarea' });
+const image = (key: string, label: string, hint?: string): Field => ({ key, label, hint, type: 'image' });
 
+/** In the order the sections appear on the site. */
 export const fields: Field[] = [
-  { key: 'profile', label: 'Profile', type: 'group', fields: [
-    text('name', 'Name'), text('role', 'Role'), text('intro', 'Intro'), text('location', 'Location'),
+  { key: 'profile', label: 'Profile', hint: 'The top of the home page and your contact details.', type: 'group', fields: [
+    text('name', 'Name'), text('role', 'Role'), long('intro', 'Intro'), text('location', 'Location'),
     text('email', 'Email'), text('url', 'Site address'), image('photo', 'Home photo'), image('contactPhoto', 'Contact photo'),
   ] },
-  { key: 'projects', label: 'Projects', type: 'list', fields: [
-    text('name', 'Name'), text('description', 'Description'), text('href', 'Link'), image('image', 'Cover image'),
-  ] },
-  { key: 'videos', label: 'YouTube videos (the first is featured)', type: 'list', fields: [
-    text('url', 'YouTube link'), text('title', 'Title'), text('description', 'Description'),
-    image('image', 'Cover image (empty uses YouTube’s thumbnail)'),
-  ] },
-  { key: 'gallery', label: 'Gallery', type: 'group', fields: [
-    text('intro', 'Intro'), text('film', 'Short film file (empty hides the button)'),
-    { key: 'items', label: 'Photos', type: 'list', fields: [
-      image('image', 'Photo'), text('title', 'Caption'), text('alt', 'Description for screen readers'),
-    ] },
-  ] },
-  { key: 'articles', label: 'Blog cards (new posts appear by themselves; edit here to rename or re-picture one)', type: 'list', fields: [
-    text('title', 'Title'), text('category', 'Topic'), text('href', 'Link'), image('image', 'Image'),
+  { key: 'projects', label: 'Projects', type: 'list', item: 'project', fields: [
+    text('name', 'Name'), long('description', 'Description'), text('href', 'Link'), image('image', 'Cover image'),
   ] },
   { key: 'about', label: 'Who I am', type: 'group', fields: [
-    image('image', 'Banner (empty hides it)'),
-    { key: 'paragraphs', label: 'Text (leave a blank line between paragraphs)', type: 'paragraphs' },
-    { key: 'timeline', label: 'Work, education and certificates', type: 'list', fields: [
+    image('image', 'Banner', 'Leave empty to hide it.'),
+    { key: 'paragraphs', label: 'Text', hint: 'A blank line starts a new paragraph.', type: 'paragraphs' },
+    { key: 'timeline', label: 'Work, education and certificates', type: 'list', item: 'entry', fields: [
       text('title', 'Title'), text('detail', 'Where'), text('period', 'When'),
     ] },
   ] },
-  { key: 'stack', label: 'Technologies', type: 'list', fields: [
-    text('group', 'Group'), text('summary', 'One line about this group'),
-    { key: 'items', label: 'Technologies', type: 'list', fields: [text('name', 'Name'), image('icon', 'Icon')] },
+  { key: 'stack', label: 'Technologies', hint: 'Each group is a tab on the site.', type: 'list', item: 'group', fields: [
+    text('group', 'Group name'), long('summary', 'One line about this group'),
+    { key: 'items', label: 'Technologies', type: 'list', item: 'technology', layout: 'grid', fields: [
+      text('name', 'Name'), image('icon', 'Icon'),
+    ] },
+  ] },
+  { key: 'videos', label: 'Videos', hint: 'The home page shows the first two.', type: 'list', item: 'video', fields: [
+    text('url', 'YouTube link'), text('title', 'Title'), long('description', 'Description'),
+    image('image', 'Cover image', 'Leave empty to use YouTube’s thumbnail.'),
+  ] },
+  { key: 'gallery', label: 'Gallery', hint: 'The home page shows the first nine photos.', type: 'group', fields: [
+    { key: 'items', label: 'Photos', type: 'list', item: 'photo', layout: 'grid', fields: [
+      image('image', 'Photo'), text('title', 'Caption'), text('alt', 'Description for screen readers'),
+    ] },
+    text('intro', 'Gallery page intro'), text('film', 'Short film file', 'Leave empty to hide the button.'),
+  ] },
+  { key: 'articles', label: 'Blog cards', hint: 'New posts appear by themselves. Edit a card to rename or re-picture one.', type: 'list', item: 'card', fields: [
+    text('title', 'Title'), text('category', 'Topic'), text('href', 'Link'), image('image', 'Image'),
   ] },
   { key: 'socials', label: 'Links', type: 'group', fields: [
     text('github', 'GitHub'), text('linkedin', 'LinkedIn'), text('youtube', 'YouTube channel'), text('blog', 'Blog'),

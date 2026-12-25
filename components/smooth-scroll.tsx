@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
@@ -18,13 +19,15 @@ export function glideTo(id: string) {
 
 /** Eases wheel and trackpad scrolling. Touch keeps the phone's own momentum; reduced motion turns it off. */
 export default function SmoothScroll() {
+  // The admin is a tool with its own scrolling lists, so it scrolls natively.
+  const off = usePathname() === '/admin';
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (off || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     lenis = new Lenis({ autoRaf: true, lerp: 0.085 });
     return () => {
       lenis?.destroy();
       lenis = undefined;
     };
-  }, []);
+  }, [off]);
   return null;
 }
