@@ -278,7 +278,6 @@ p{color:#cfcdd2}
 
 /* Each home section fills the screen, so that it can lock under the header (components/smooth-scroll.tsx). */
 @media (min-width:851px) and (min-height:600px){
-  .hero,main>.section,#contact{min-height:calc(100svh - clamp(68px,5.25vw,86px))}
-  main>.section{display:flex;flex-direction:column;justify-content:center}
+  main>.section,#contact{min-height:calc(100svh - clamp(68px,5.25vw,86px))}
   #contact{align-content:center}
 }
