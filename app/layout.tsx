@@ -3,12 +3,14 @@ import Link from 'next/link';
 import './globals.css';
 import Header from '@/components/header';
 import Floaters from '@/components/floaters';
+import Playground from '@/components/playground';
 import Analytics from '@/components/analytics';
 import Reveal from '@/components/reveal';
 import SmoothScroll from '@/components/smooth-scroll';
 import { content } from '@/lib/content';
 
 const { profile, socials } = content;
+const icons = content.stack.flatMap((group) => group.items.map((item) => item.icon)).filter(Boolean);
 const title = `${profile.name} · ${profile.role}`;
 const description = `${profile.name}, ${profile.role} in ${profile.location}. ${profile.intro}`;
 
@@ -56,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </footer>
         </div>
+        <Playground icons={icons} />
         <SmoothScroll />
         <Reveal />
         <Analytics />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { stagger } from './ui';
+import Dock from './dock';
 import type { Content } from '@/lib/schema';
 
 /** One tab per group, one card per technology. */
@@ -41,14 +41,7 @@ export default function Tech({ groups }: { groups: Content['stack'] }) {
       </div>
       <div className="techPanels">
         {groups.map((group, i) => (
-          <ul key={group.group} role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={active !== i}>
-            {group.items.map((item, j) => (
-              <li key={item.name} className="glass enter" style={stagger(j)}>
-                {item.icon ? <img src={item.icon} alt="" loading="lazy" /> : <i aria-hidden>{item.name[0]}</i>}
-                {item.name}
-              </li>
-            ))}
-          </ul>
+          <Dock key={group.group} items={group.items} role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={active !== i} />
         ))}
       </div>
     </div>
