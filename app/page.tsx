@@ -3,7 +3,6 @@ import { FiArrowDown, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { ArticleRows, FeaturedVideo, VideoCards } from '@/components/cards';
 import Contact from '@/components/contact';
-import SectionLock from '@/components/section-lock';
 import GalleryView from '@/components/gallery-view';
 import Tech from '@/components/tech';
 import { External, stagger } from '@/components/ui';
@@ -125,7 +124,6 @@ export default async function Home() {
       </section>
 
       <Contact />
-      <SectionLock />
     </>
   );
 }

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import Header from '@/components/header';
 import Hacker from '@/components/hacker';
+import SmoothScroll from '@/components/smooth-scroll';
 import Analytics from '@/components/analytics';
 import Reveal from '@/components/reveal';
 import { content } from '@/lib/content';
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
         </div>
         <Hacker />
+        <SmoothScroll />
         <Reveal />
         <Analytics />
       </body>
