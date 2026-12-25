@@ -268,3 +268,16 @@ p{color:#cfcdd2}
 @keyframes block{from{opacity:.15;translate:0 90px;scale:.955}}
 .headActions a{white-space:nowrap}
 @media(max-width:700px){.sectionHead{flex-wrap:wrap}.headActions .btn{font-size:12px;padding:.65em .8em}}
+
+/* The stack, drifting behind the page. Only transform changes, so scrolling stays smooth. */
+.floaters{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.floaters img{position:absolute;top:100%;width:var(--size);height:var(--size);object-fit:contain;border-radius:22%;opacity:.17;animation:float linear infinite}
+@keyframes float{
+  0%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(var(--sway),calc(-50vh - 50%)) rotate(var(--turn))}
+  100%{transform:translate(0,calc(-100vh - 100%)) rotate(0)}
+}
+@media(max-width:700px){.floaters img:nth-child(even){display:none}.floaters img{opacity:.13}}
+@media(prefers-reduced-motion:reduce){.floaters{display:none}}
+/* AWS icons are already coloured tiles. */
+.techPanels img[src^="/icons/aws/"]{padding:0;background:none}

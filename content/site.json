@@ -72,6 +72,96 @@
   },
   "stack": [
     {
+      "group": "AWS services",
+      "summary": "Compute, data, networking, security and monitoring services I work with.",
+      "items": [
+        {
+          "name": "Lambda",
+          "icon": "/icons/aws/lambda.svg"
+        },
+        {
+          "name": "ECS",
+          "icon": "/icons/aws/ecs.svg"
+        },
+        {
+          "name": "Fargate",
+          "icon": "/icons/aws/fargate.svg"
+        },
+        {
+          "name": "ECR",
+          "icon": "/icons/aws/ecr.svg"
+        },
+        {
+          "name": "API Gateway",
+          "icon": "/icons/aws/api-gateway.svg"
+        },
+        {
+          "name": "RDS",
+          "icon": "/icons/aws/rds.svg"
+        },
+        {
+          "name": "DynamoDB",
+          "icon": "/icons/aws/dynamodb.svg"
+        },
+        {
+          "name": "SQS",
+          "icon": "/icons/aws/sqs.svg"
+        },
+        {
+          "name": "SNS",
+          "icon": "/icons/aws/sns.svg"
+        },
+        {
+          "name": "VPC",
+          "icon": "/icons/aws/vpc.svg"
+        },
+        {
+          "name": "IAM",
+          "icon": "/icons/aws/iam.svg"
+        },
+        {
+          "name": "KMS",
+          "icon": "/icons/aws/kms.svg"
+        },
+        {
+          "name": "Secrets Manager",
+          "icon": "/icons/aws/secrets-manager.svg"
+        },
+        {
+          "name": "WAF",
+          "icon": "/icons/aws/waf.svg"
+        },
+        {
+          "name": "Shield",
+          "icon": "/icons/aws/shield.svg"
+        },
+        {
+          "name": "GuardDuty",
+          "icon": "/icons/aws/guardduty.svg"
+        },
+        {
+          "name": "Security Hub",
+          "icon": "/icons/aws/security-hub.svg"
+        },
+        {
+          "name": "CloudTrail",
+          "icon": "/icons/aws/cloudtrail.svg"
+        },
+        {
+          "name": "CloudWatch",
+          "icon": "/icons/aws/cloudwatch.svg"
+        },
+        {
+          "name": "CodePipeline",
+          "icon": "/icons/aws/codepipeline.svg"
+        },
+        {
+          "name": "Organizations",
+          "icon": "/icons/aws/organizations.svg"
+        }
+      ]
+    },
+    {
       "group": "Cloud and DevOps",
       "summary": "Infrastructure as code, containers and CI/CD pipelines on AWS.",
       "items": [

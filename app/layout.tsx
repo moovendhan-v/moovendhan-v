@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import './globals.css';
 import Header from '@/components/header';
+import Floaters from '@/components/floaters';
 import Analytics from '@/components/analytics';
 import Reveal from '@/components/reveal';
 import SmoothScroll from '@/components/smooth-scroll';
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
+        <Floaters groups={content.stack} />
         <div className="frame">
           <Header />
           <main>{children}</main>
