@@ -17,16 +17,22 @@
   },
   "projects": [
     {
-      "name": "TaskFlow",
-      "description": "Manage projects, sprints, team chat and docs in one place.",
-      "href": "https://taskflow.cybertechmind.com/",
-      "image": "/images/taskflow.webp"
+      "name": "Md2Magic",
+      "description": "Turn one markdown files in slides, docs and diagrams",
+      "href": "https://md2magic.cybertechmind.com/",
+      "image": "/uploads/icy-glass-markdown-page-and-wand-my59rwm4.webp"
     },
     {
       "name": "md2slides",
       "description": "Turn Markdown into slides synced with GitHub.",
       "href": "https://md2slides.cybertechmind.com/",
       "image": "/images/slides.webp"
+    },
+    {
+      "name": "TaskFlow",
+      "description": "Manage projects, sprints, team chat and docs in one place.",
+      "href": "https://taskflow.cybertechmind.com/",
+      "image": "/images/taskflow.webp"
     },
     {
       "name": "md2docs",
@@ -39,12 +45,6 @@
       "description": "Practical guides to AWS, security and backend development.",
       "href": "https://www.cybertechmind.com/",
       "image": "/images/blog.webp"
-    },
-    {
-      "name": "Md2Magic",
-      "description": "Turn one markdown files in slides, docs and diagrams",
-      "href": "https://md2magic.cybertechmind.com/",
-      "image": "/uploads/icy-glass-markdown-page-and-wand-my59rwm4.webp"
     }
   ],
   "about": {
