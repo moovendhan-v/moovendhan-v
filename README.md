@@ -25,7 +25,7 @@ const moovendhan = {
 
 | Project | What it does | Links |
 | --- | --- | --- |
-| **md2slides** | Turns Markdown into slide decks, synced with GitHub | [Try it](https://md2slides.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/md2-slides) |
+| **md2slides** | Turns Markdown into slide decks, synced with GitHub | [Try it](https://md2slides.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/md2slides) |
 | **md2docs** | Converts Markdown to Word and PDF | [Try it](https://md2docs.cybertechmind.com/dashboard) · [Code](https://github.com/moovendhan-v/md2Docs) |
 | **TaskFlow** | Projects, sprints, team chat and docs in one place | [Try it](https://taskflow.cybertechmind.com/) |
 | **Portfolio** | This repository: a Next.js site on Cloudflare Workers, edited through GitHub | [Visit](https://profile.cybertechmind.com) · [How it works](docs/site.md) |
