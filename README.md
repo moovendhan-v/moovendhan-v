@@ -14,8 +14,9 @@
 ```ts
 const moovendhan = {
   role: "AWS Cloud & Backend Engineer",
-  experience: "2+ years",
-  certified: "AWS Certified Solutions Architect – Associate",
+  experience: "2.5+ years",
+  work: "Software Development Engineer at MeyiCloud",
+  certified: ["AWS Certified DevOps Engineer – Professional", "AWS Certified Solutions Architect – Associate"],
   builds: ["cloud infrastructure", "APIs", "developer tools"],
   writes: "CyberTechMind",
 };

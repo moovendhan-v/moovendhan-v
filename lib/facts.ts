@@ -26,9 +26,12 @@ export const profiles = [
   { name: 'YouTube', href: socials.youtube.replace(/\/videos$/, '') },
 ];
 
+const job = about.timeline.find((t) => t.period.includes('Present'));
+
 /** What people and AI tools ask about this person. The about page and /llms.txt give the same answers. */
 export const questions = [
   { q: `Who is ${profile.name}?`, a: `${profile.name} is an ${profile.role} in ${profile.location}. ${first} builds cloud infrastructure, APIs and developer tools, and writes as ${NICKNAME}.` },
+  ...(job ? [{ q: `Where does ${profile.name} work?`, a: `${profile.name} is a ${job.title} at ${job.detail}.` }] : []),
   { q: `What is ${NICKNAME}?`, a: `${NICKNAME} is the name of ${profile.name}'s blog and YouTube channel. The blog explains AWS, security and backend development in plain words.` },
   { q: `What has ${profile.name} built?`, a: `${first} builds Md2Magic, a free and open source set of apps that turn Markdown into documents, slides, architecture diagrams, database docs, API docs, videos and images. ${first} also builds TaskFlow, for projects, sprints, team chat and docs.` },
   { q: `Which technologies does ${profile.name} work with?`, a: `Cloud and DevOps: ${names(/devops/i, 6)}. AWS services such as ${names(/aws/i, 6)}. Backend and web: ${names(/backend/i, 9)}. Databases: ${names(/data/i, 5)}.` },
