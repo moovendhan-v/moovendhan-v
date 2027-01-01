@@ -26,5 +26,6 @@ export const person = {
 
 export const website = { '@type': 'WebSite', '@id': site, name: profile.name, alternateName: NICKNAME, url: `${profile.url}/`, publisher: { '@id': person['@id'] } };
 
-/** For the home page only: it is the profile of this person. */
+/** For the home page and the about page: each is a profile of this person. */
 export const profilePage = { '@type': 'ProfilePage', url: `${profile.url}/`, isPartOf: { '@id': site }, mainEntity: person };
+export const aboutPage = { ...profilePage, url: `${profile.url}/about` };

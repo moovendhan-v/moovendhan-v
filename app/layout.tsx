@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="band">
             <Link href="/">{profile.name}</Link>
             <div>
+              <Link href="/about">About</Link>
               <Link href="/#gallery">Gallery</Link>
               <Link href="/#videos">YouTube</Link>
               <Link href="/#writing">Blog</Link>

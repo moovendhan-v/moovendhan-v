@@ -4,7 +4,7 @@
 
 # Hi, I'm Moovendhan V 👋
 
-**AWS Cloud & Backend Engineer** from Puducherry, India, also known as **CyberTechMind**. I build cloud infrastructure, APIs and developer tools.
+**AWS Cloud & Backend Engineer** from Puducherry, India, also known as **CyberTechMind**. I build cloud infrastructure, APIs and developer tools. [More about me](https://profile.cybertechmind.com/about)
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-profile.cybertechmind.com-FF9900?style=flat-square&logo=googlechrome&logoColor=white)](https://profile.cybertechmind.com)
 [![Blog](https://img.shields.io/badge/Blog-CyberTechMind-E4572E?style=flat-square&logo=blogger&logoColor=white)](https://www.cybertechmind.com/)
@@ -25,8 +25,14 @@ const moovendhan = {
 
 | Project | What it does | Links |
 | --- | --- | --- |
+| **[Md2Magic](https://md2magic.cybertechmind.com/)** | One Markdown file becomes documents, slides, diagrams, videos and images | [Try it](https://md2magic.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic) |
 | **md2slides** | Turns Markdown into slide decks, synced with GitHub | [Try it](https://md2slides.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2slides) |
 | **md2docs** | Converts Markdown to Word and PDF | [Try it](https://md2docs.cybertechmind.com/dashboard) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2docs) |
+| **md2arch** | Draws architecture diagrams from text | [Try it](https://md2arch.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2arch) |
+| **md2db** | Turns SQL or DBML into database docs and ER diagrams | [Try it](https://md2db.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2db) |
+| **md2api** | Turns OpenAPI files into API docs | [Try it](https://md2api.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2api) |
+| **md2video** | Turns Markdown into a video, in the browser | [Try it](https://md2video.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2video) |
+| **md2image** | Turns Markdown into images and carousels | [Try it](https://md2image.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2image) |
 | **TaskFlow** | Projects, sprints, team chat and docs in one place | [Try it](https://taskflow.cybertechmind.com/) |
 | **Portfolio** | This repository: a Next.js site on Cloudflare Workers, edited through GitHub | [Visit](https://profile.cybertechmind.com) · [How it works](docs/site.md) |
 
@@ -69,6 +75,7 @@ const moovendhan = {
 
 ## ✍️ From the blog
 
+- [Architecture diagram as code: draw AWS from text](https://www.cybertechmind.com/2026/12/architecture-diagram-as-code.html)
 - [My production-ready TypeScript stack](https://www.cybertechmind.com/2026/11/production-ready-typescript-full-stack-tech-stack.html)
 - [AWS Emulator: local AWS with no account and no bill](https://www.cybertechmind.com/2026/11/aws-emulator-is-here-local-aws-with-no.html)
 - [Secure CI/CD: GitHub OIDC with AWS and Terraform](https://www.cybertechmind.com/2025/09/github-oidc-aws-terraform.html)
