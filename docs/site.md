@@ -52,3 +52,7 @@ The sign-in asks for GitHub's `public_repo` permission, which covers all your pu
 only in an encrypted, HTTP-only cookie for eight hours.
 
 See `.env.example` for every setting. For local runs, copy it to `.dev.vars`.
+
+## Search engines
+
+`/sitemap.xml` says when the files of each page last changed (`lib/page-dates.mjs`). Once a day, a job in the Md2Magic repository (`indexnow.yml`) sends the pages that changed to Bing and others. They know that it comes from the owner by the key at `/cybertechmind-sites-indexnow.txt`, which is not a secret. Google reads the sitemap itself.
