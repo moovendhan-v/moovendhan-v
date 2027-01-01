@@ -55,13 +55,18 @@
     ],
     "timeline": [
       {
+        "title": "AWS Certified DevOps Engineer – Professional",
+        "detail": "Amazon Web Services",
+        "period": "Professional"
+      },
+      {
         "title": "AWS Certified Solutions Architect – Associate",
         "detail": "Amazon Web Services",
         "period": "SAA-C03"
       },
       {
-        "title": "Junior web developer",
-        "detail": "Meyicloud",
+        "title": "Software Development Engineer",
+        "detail": "MeyiCloud",
         "period": "2023 – Present"
       },
       {
