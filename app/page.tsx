@@ -61,7 +61,7 @@ export default async function Home() {
 
       <section className="band section" id="about">
         <div className="block">
-          <div className="sectionHead" data-reveal><h2>About {profile.name}</h2></div>
+          <div className="sectionHead" data-reveal><h2>About {profile.name}</h2><Link href="/about">Read more <FiArrowUpRight /></Link></div>
           {about.image && (
             <img
               className="aboutBanner"

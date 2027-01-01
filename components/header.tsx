@@ -8,7 +8,7 @@ import { glideTo } from './smooth-scroll';
 /** The sections of the home page, in order, and the page that shows more of each. */
 const sections = [
   { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'About', page: '/about' },
   { id: 'technologies', label: 'Tech' },
   { id: 'videos', label: 'Videos', page: '/youtube' },
   { id: 'gallery', label: 'Gallery', page: '/gallery' },
