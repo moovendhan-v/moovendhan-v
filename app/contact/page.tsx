@@ -5,6 +5,7 @@ import { content } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'Contact',
   description: `Email ${content.profile.name}, ${content.profile.role}, about a project or question.`,
+  alternates: { canonical: '/contact' },
 };
 
 export default function Page() {

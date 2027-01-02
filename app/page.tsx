@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FiArrowDown, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
@@ -13,6 +14,9 @@ import { profilePage } from '@/lib/person';
 import { getArticles } from '@/lib/posts';
 
 export const revalidate = 3600;
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://profile.cybertechmind.com/' },
+};
 
 /** How much of each collection the home page shows before "Explore more". */
 const SHOWN = { videos: 2, photos: 9, posts: 3 };
@@ -25,7 +29,7 @@ export default async function Home() {
     <>
       <JsonLd data={profilePage} />
       <section className="hero band">
-        <img className="portrait" alt={profile.name} src={media(profile.photo)} width={1697} height={927} fetchPriority="high" />
+        <img className="portrait" alt={`${profile.name}, ${profile.role} in ${profile.location}`} src={media(profile.photo)} width={1697} height={927} fetchPriority="high" />
         <div className="intro enter">
           <div className="location"><FiMapPin /> {profile.location}</div>
           <h1>{profile.name}<em>.</em></h1>

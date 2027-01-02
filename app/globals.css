@@ -48,7 +48,7 @@ nav a{min-height:38px;padding-inline:clamp(9px,1vw,16px);white-space:nowrap;posi
 .caption svg{font-size:.8em}
 .caption p{font-size:clamp(15px,1.16vw,19px);margin-top:.57em;line-height:1.43}
 footer{padding-block:28px;font-size:15px;color:#aaa}
-footer div{gap:1.6em}
+footer div{gap:1.6em;flex-wrap:wrap}
 footer.band:before,footer.band:after{display:none}
 .pageTitle{padding-block:clamp(32px,4.3vw,78px)}
 .pageTitle p,.contact p{margin-top:12px}

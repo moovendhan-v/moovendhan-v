@@ -12,6 +12,7 @@ const { profile, about } = content;
 export const metadata: Metadata = {
   title: { absolute: `Who is ${profile.name}? ${profile.role}, ${NICKNAME}` },
   description: `${profile.name} (${NICKNAME}) is an ${profile.role} in ${profile.location}. See work, education, projects and official profiles.`,
+  alternates: { canonical: '/about' },
 };
 
 export default function About() {

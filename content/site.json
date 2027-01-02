@@ -12,13 +12,13 @@
   "socials": {
     "github": "https://github.com/moovendhan-v",
     "linkedin": "https://www.linkedin.com/in/moovendhanv",
-    "youtube": "https://www.youtube.com/@CyberTechMind/videos",
+    "youtube": "https://www.youtube.com/@CyberTechMind",
     "blog": "https://www.cybertechmind.com/"
   },
   "projects": [
     {
       "name": "Md2Magic",
-      "description": "Turn one markdown files in slides, docs and diagrams",
+      "description": "Turn one Markdown file into slides, docs and diagrams.",
       "href": "https://md2magic.cybertechmind.com/",
       "image": "/uploads/icy-glass-markdown-page-and-wand-my59rwm4.webp"
     },
@@ -37,7 +37,7 @@
     {
       "name": "md2docs",
       "description": "Convert Markdown to Word and PDF.",
-      "href": "https://md2docs.cybertechmind.com/dashboard",
+      "href": "https://md2docs.cybertechmind.com/",
       "image": "/images/docs.webp"
     },
     {
