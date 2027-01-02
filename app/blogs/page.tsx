@@ -8,6 +8,7 @@ import { getArticles } from '@/lib/posts';
 export const metadata: Metadata = {
   title: 'Blog',
   description: `Articles by ${content.profile.name} (CyberTechMind) on AWS, cloud security, backend development and developer tools.`,
+  alternates: { canonical: '/blogs' },
 };
 export const revalidate = 3600;
 

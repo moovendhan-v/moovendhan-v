@@ -9,7 +9,7 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-profile.cybertechmind.com-FF9900?style=flat-square&logo=googlechrome&logoColor=white)](https://profile.cybertechmind.com)
 [![Blog](https://img.shields.io/badge/Blog-CyberTechMind-E4572E?style=flat-square&logo=blogger&logoColor=white)](https://www.cybertechmind.com/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-moovendhanv-0A66C2?style=flat-square)](https://www.linkedin.com/in/moovendhanv)
-[![YouTube](https://img.shields.io/badge/YouTube-CyberTechMind-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@CyberTechMind/videos)
+[![YouTube](https://img.shields.io/badge/YouTube-CyberTechMind-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@CyberTechMind)
 
 ```ts
 const moovendhan = {
@@ -28,7 +28,7 @@ const moovendhan = {
 | --- | --- | --- |
 | **[Md2Magic](https://md2magic.cybertechmind.com/)** | One Markdown file becomes documents, slides, diagrams, videos and images | [Try it](https://md2magic.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic) |
 | **md2slides** | Turns Markdown into slide decks, synced with GitHub | [Try it](https://md2slides.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2slides) |
-| **md2docs** | Converts Markdown to Word and PDF | [Try it](https://md2docs.cybertechmind.com/dashboard) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2docs) |
+| **md2docs** | Converts Markdown to Word and PDF | [Try it](https://md2docs.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2docs) |
 | **md2arch** | Draws architecture diagrams from text | [Try it](https://md2arch.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2arch) |
 | **md2db** | Turns SQL or DBML into database docs and ER diagrams | [Try it](https://md2db.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2db) |
 | **md2api** | Turns OpenAPI files into API docs | [Try it](https://md2api.cybertechmind.com/) · [Code](https://github.com/moovendhan-v/Md2Magic/tree/main/apps/md2api) |
